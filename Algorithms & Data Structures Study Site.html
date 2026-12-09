@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Algorithms & Data Structures Study Site</title>
+<meta name="claude:search" content="A study website for an algorithms and data structures course. It lists the eight lecture note sources, shows slides generated from them with rendered LaTeX math, has interactive visualizations of stacks, queues, linked lists, binary search, hash tables and sorting, and offers multiple-choice quizzes split into parts for every lecture.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}}</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{--bg:#eef3f1;--ink:#14213d;--paper:#fff;--teal:#0f766e;--hl:#ffd84d;--line:#c5d2ce;--bad:#b3261e;--ok:#18794e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--ink:#e4eeee;--paper:#172429;--teal:#4fd1c5;--hl:#6b5a06;--line:#2c4047;--bad:#ff8a80;--ok:#6ee7a8}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--ink:#e4eeee;--paper:#172429;--teal:#4fd1c5;--hl:#6b5a06;--line:#2c4047;--bad:#ff8a80;--ok:#6ee7a8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+h1,h2,h3,button,select,nav a{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+header{padding:1.5rem 1rem .5rem;max-width:980px;margin:auto}h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0;line-height:1.1;font-weight:800}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}nav a{padding:.5rem 1rem;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:980px;margin:auto;padding:1rem}section[hidden]{display:none}
+mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem}.card h3{margin:.1rem 0}.card small{display:block;opacity:.7;word-break:break-all}
+.card a{color:var(--teal);font-weight:700;margin-right:.8rem}
+button,select,input{font:600 .95rem 'Bricolage Grotesque',system-ui,sans-serif;padding:.5rem .9rem;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+input{width:6rem;cursor:text}button:hover{background:var(--hl)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar2{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+#slide{background:var(--paper);border:1px solid var(--line);border-left:10px solid var(--teal);border-radius:10px;padding:1.5rem 2rem;min-height:340px;font-size:1.2rem}#slide h2{font-size:2rem;margin:.2rem 0 1rem}#slide li{margin:.7rem 0}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem .8rem;text-align:left}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.tabs .on{background:var(--ink);color:var(--bg)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem;min-height:150px;overflow-x:auto}.msg{min-height:1.5em;color:var(--teal);font-weight:600}
+.bx{display:inline-flex;min-width:2.6rem;height:2.6rem;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:6px;margin:2px;background:var(--paper);font:700 1rem 'Bricolage Grotesque',sans-serif}.bx.hi{background:var(--hl)}.bx.dim{opacity:.25}
+.lab{font-size:.8rem;opacity:.8;margin:0 .3rem}.row{margin:.4rem 0;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;height:190px;gap:4px}.bars div{flex:1;background:var(--teal);border-radius:3px 3px 0 0;color:#fff;font-size:.75rem;text-align:center}.bars .c{background:#e8590c}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0}.q p{margin:.2rem 0 .6rem;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:.3rem 0}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 25%,var(--paper))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 25%,var(--paper))}
+#score{font:700 1.1rem 'Bricolage Grotesque',sans-serif}
+:root{--bg:#e6d9fb;--ink:#2b1659;--paper:rgba(255,255,255,.72);--hl:#ffc4dc;--teal:#7b4fd6;--line:rgba(123,79,214,.25);--bad:#b3121c;--ok:#1f8a62;--bgimg:radial-gradient(70% 50% at 12% 6%,rgba(255,150,210,.6),transparent 60%),radial-gradient(60% 45% at 92% 18%,rgba(150,115,245,.6),transparent 62%),radial-gradient(90% 55% at 50% 102%,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#d6c7fa,#f1d6ee 60%,#e4daf9);--heroimg:radial-gradient(60% 70% at 22% 88%,#ffb067 0%,transparent 62%),radial-gradient(60% 70% at 82% 28%,#8c7bff 0%,transparent 64%),radial-gradient(75% 85% at 45% 42%,#f063d6 0%,transparent 72%),#efd9ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme='light']){--bg:#12040a;--ink:#ffe6df;--paper:rgba(48,8,14,.72);--hl:#8a1424;--teal:#ff6b57;--line:rgba(255,107,87,.28);--bad:#ff9a8f;--ok:#7ee0a8;--bgimg:radial-gradient(45% 35% at 50% 80%,rgba(255,70,45,.5),transparent 70%),radial-gradient(70% 50% at 50% 90%,rgba(150,10,20,.65),transparent 75%),linear-gradient(180deg,#0a0204,#240609 70%,#120305);--heroimg:radial-gradient(60% 70% at 22% 88%,#ff7a2f 0%,transparent 62%),radial-gradient(60% 70% at 82% 28%,#7a1030 0%,transparent 64%),radial-gradient(75% 85% at 45% 42%,#e0283a 0%,transparent 72%),#2a060b}}
+:root[data-theme='dark']{--bg:#12040a;--ink:#ffe6df;--paper:rgba(48,8,14,.72);--hl:#8a1424;--teal:#ff6b57;--line:rgba(255,107,87,.28);--bad:#ff9a8f;--ok:#7ee0a8;--bgimg:radial-gradient(45% 35% at 50% 80%,rgba(255,70,45,.5),transparent 70%),radial-gradient(70% 50% at 50% 90%,rgba(150,10,20,.65),transparent 75%),linear-gradient(180deg,#0a0204,#240609 70%,#120305);--heroimg:radial-gradient(60% 70% at 22% 88%,#ff7a2f 0%,transparent 62%),radial-gradient(60% 70% at 82% 28%,#7a1030 0%,transparent 64%),radial-gradient(75% 85% at 45% 42%,#e0283a 0%,transparent 72%),#2a060b}
+body{background-color:var(--bg);background-image:var(--bgimg);background-attachment:fixed;font:15.5px/1.65 Poppins,system-ui,sans-serif}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}h2{font-size:2rem;margin:.6rem 0}
+h3,button,select,input,nav a{font-family:Poppins,system-ui,sans-serif}
+.corner{display:flex;justify-content:space-between;max-width:980px;margin:0 auto;padding:.8rem 1.2rem 0;font-size:.75rem;font-weight:500;letter-spacing:.04em}
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;width:calc(100% - 2rem);max-width:980px;margin:.6rem auto 0;padding:.6rem 1.1rem;background:var(--paper);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);border-radius:14px;box-shadow:0 8px 30px rgba(90,40,160,.15)}
+.brand{font:600 1.15rem/1 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+header nav{margin:0;gap:.3rem}header nav a{padding:.3rem .8rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper)}header nav a.on{background:var(--ink);color:var(--bg)}
+.meta{font-size:.62rem;line-height:1.3;text-align:right;opacity:.8}.burger{display:grid;gap:4px;width:30px}.burger i{display:block;height:2px;background:var(--ink)}.burger i+i{width:70%;justify-self:end}
+.hero{position:relative;min-height:380px;display:grid;place-content:center;gap:1rem;text-align:center;overflow:hidden;border-radius:16px;color:#fff;padding:2rem 1.2rem;background:var(--heroimg);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(120,60,200,.25);margin-bottom:1.5rem}
+.hero h1{margin:0;font-size:clamp(2.4rem,9vw,4.8rem);line-height:1;letter-spacing:.06em;text-shadow:0 2px 24px rgba(70,20,120,.45)}.hero p{margin:0 auto;max-width:480px;font-size:.78rem;text-shadow:0 1px 10px rgba(60,10,90,.5)}
+.fl{position:absolute;width:44px;height:44px;filter:drop-shadow(0 2px 6px rgba(80,30,120,.3))}.f1{left:12%;top:18%}.f2{right:10%;top:12%;width:34px;height:34px}.f3{left:20%;bottom:14%;width:30px;height:30px}.f4{right:16%;bottom:20%}
+.card,.stage,.q{border-radius:16px;background:var(--paper);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(90,40,160,.12)}
+button,select{border-radius:999px;border-color:var(--teal)}input{border-radius:12px;border-color:var(--teal)}button:hover{background:var(--hl)}
+#slide{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding-top:2.2rem;background:var(--paper);backdrop-filter:blur(10px)}
+#slide::before{content:'';position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,#ff6b9d,#ffb36b,#ffe66d,#7ee0a8,#6bc5ff,#a07af0)}#slide h2{font-size:2.5rem}
+@media(max-width:560px){.meta{display:none}.hero{min-height:330px}}
+#vt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.7rem;margin-bottom:1rem}
+.grp,#vb{--gc:#e0489a}.grp[data-g='1'],#vb[data-g='1']{--gc:#8e5be8}.grp[data-g='2'],#vb[data-g='2']{--gc:#ff5c8a}.grp[data-g='3'],#vb[data-g='3']{--gc:#b45cf0}.grp[data-g='4'],#vb[data-g='4']{--gc:#f04fc8}.grp[data-g='5'],#vb[data-g='5']{--gc:#6f5bd6}
+.grp{padding:.7rem .9rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-left:7px solid var(--gc)}
+.grp h4{margin:0 0 .4rem;font:600 .72rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gc)}
+.grp .tabs{margin:0}.grp .tabs button{border-color:var(--gc);font-size:.78rem;padding:.35rem .8rem}.grp .tabs .on{background:var(--gc);color:#fff}
+#vb{padding:1rem;border-radius:18px;background:var(--paper);border:2px solid var(--gc);box-shadow:0 10px 30px color-mix(in srgb,var(--gc) 25%,transparent)}
+.vtitle{margin:0 0 .6rem;font:600 1.7rem 'Cormorant Garamond',serif;color:var(--gc)}
+#vb .bar2{padding:.6rem;border-radius:14px;background:color-mix(in srgb,var(--gc) 13%,transparent)}
+#vb .stage{background:transparent;border:2px dashed color-mix(in srgb,var(--gc) 45%,transparent);box-shadow:none}
+#vb .msg{padding:.55rem .9rem;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--gc) 15%,transparent);border-left:5px solid var(--gc)}
+#vb input{border-color:var(--gc)}
+#vb .bar2 button{background:linear-gradient(135deg,#a98bff,#6f4fd6);color:#fff;border-color:#5a3fb5}
+#vb button.b-add{background:linear-gradient(135deg,#ff7ac0,#e0489a);border-color:#c23a86}
+#vb button.b-del{background:linear-gradient(135deg,#ff6b5e,#b3121c);border-color:#8f0f18}
+#vb button.b-rs{background:linear-gradient(135deg,#ffd9f0,#e3d4ff);color:#3a1a6b;border-color:#a98bff}
+#vb button:hover{filter:brightness(1.1)}
+.bx{color:#2b1659;border-color:#5b2a86}.bx.hi{background:linear-gradient(135deg,#ff5fa2,#a35bff)!important;color:#fff}
+.bars div:nth-child(6n+1){background:#e0489a}.bars div:nth-child(6n+2){background:#8e5be8}.bars div:nth-child(6n+3){background:#ff5c8a}.bars div:nth-child(6n+4){background:#b45cf0}.bars div:nth-child(6n+5){background:#f04fc8}.bars div:nth-child(6n+6){background:#6f5bd6}.bars div.c{background:#ffb000;color:#2b1659}
+:root{--bg:#ecd3f7;--ink:#35124f;--paper:rgba(255,246,252,.78);--hl:#ffb3d9;--teal:#8a3fd9;--line:rgba(190,60,170,.28);--bgimg:radial-gradient(70% 50% at 10% 5%,rgba(255,105,190,.7),transparent 60%),radial-gradient(65% 50% at 95% 20%,rgba(160,90,240,.65),transparent 62%),radial-gradient(80% 50% at 40% 100%,rgba(255,120,200,.55),transparent 70%),linear-gradient(180deg,#d9b8fa,#f6c9e8 60%,#dcc4fa);--heroimg:radial-gradient(60% 70% at 22% 88%,#ff8fc8 0%,transparent 62%),radial-gradient(60% 70% at 82% 28%,#9a6bff 0%,transparent 64%),radial-gradient(75% 85% at 45% 42%,#f04fc8 0%,transparent 72%),#f3d0ff}
+section>h2{background:linear-gradient(90deg,#e0489a,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+header nav a.on{background:linear-gradient(135deg,#e0489a,#8a3fd9);color:#fff;border-color:transparent}
+.card{border:1px solid var(--line);border-top:4px solid #e0489a}.card:nth-child(even){border-top-color:#8e5be8}
+</style></head><body>
+<div class='corner'><span>DSA Study Site</span><span>Notes · Slides · Quiz</span></div>
+<header class='bar'><a class='brand' href='#sources'>DSA<br>STUDIO</a>
+<nav><a href="#sources">Sources</a><a href="#slides">Slides</a><a href="#visuals">Visuals</a><a href="#quiz">Quiz</a></nav>
+<div class='meta'>Lectures 1 to 8<br>Study notes</div><span class='burger'><i></i><i></i></span></header>
+<main>
+<svg width='0' height='0' style='position:absolute'><symbol id='fw' viewBox='0 0 40 40'><g fill='#fff'><circle cx='20' cy='9' r='8'/><circle cx='31' cy='17' r='8'/><circle cx='27' cy='30' r='8'/><circle cx='13' cy='30' r='8'/><circle cx='9' cy='17' r='8'/></g><circle cx='20' cy='20' r='5' fill='#ffd166'/></symbol></svg>
+<section id="sources"><div class='hero'><svg class='fl f1'><use href='#fw'/></svg><svg class='fl f2'><use href='#fw'/></svg><svg class='fl f3'><use href='#fw'/></svg><svg class='fl f4'><use href='#fw'/></svg><h1>ALGORITHMS<br>&amp; DATA STRUCTURES</h1><p>Eight lectures of notes turned into slides, visual demos and quizzes. Open any card below to jump straight into its slides or quiz.</p></div><h2>Sources</h2><div class="grid" id="sg"></div></section>
+<section id="slides" hidden><div class="bar2"><select id="sl" aria-label="Lecture"></select><button id="sp">Previous</button><button id="sn">Next</button><span id="sc"></span></div><div id="slide"></div></section>
+<section id="visuals" hidden><div class="tabs" id="vt"></div><div id="vb"></div></section>
+<section id="quiz" hidden><div class="bar2"><select id="ql" aria-label="Lecture"></select></div><div id="qz"></div></section>
+</main>
+<script type="text/plain" id="sd">
+## Lecture1 Introduction to Algorithms and Data Structures
+# What is an **algorithm**?
+- A **finite sequence of precise instructions** for a well-defined problem
+- Five properties: **finiteness**, **definiteness**, **input**, **output**, **effectiveness**
+- **Correct** only if it works for **every valid instance**, not just test cases
+# Data structures matter
+- A **data structure** organizes and stores data so it can be used efficiently
+- Unsorted array, linear search: $O(n)$; sorted array, binary search: $O(\log n)$; hash table: $O(1)$ average
+- **Efficiency** has two sides: **time complexity** and **space complexity**
+# Algorithm vs. data structure
+- Algorithms: **step-by-step procedures**; data structures: **organized data storage** with efficient access
+- Programs = **algorithms + data structures**
+# Classification of structures
+- **Linear**: arrays (contiguous, $O(1)$ index), linked lists (pointers, $O(n)$ access), stacks (**LIFO**), queues (**FIFO**)
+- **Hierarchical**: trees, **BSTs** (left child less than parent less than right child), **heaps** (complete binary trees, priority queues)
+- **Graphs**: vertices and edges, may be directed and may contain cycles; **hash tables** map keys to indices
+# Real-world impact
+- **Search engines**: PageRank, web graphs, hash-table indexing; **social media**: network graphs for feeds and friend suggestions; **GPS**: **Dijkstra's algorithm** for shortest paths
+- Course goals: analyze **worst-, best-, average-case** time and **space**, and implement structures from scratch
+# Instances and the five properties
+- An **instance** is a specific input; an algorithm must work for **all valid instances**
+- **Definiteness**: "add some water" is ambiguous, "add 250 ml" is definite; **effectiveness**: steps are basic and mechanical, never "be creative"
+- **Input**: zero or more (a random number generator takes none); **output**: at least one
+# Course goals and paradigms
+- Design **efficient algorithms**: problem analysis, paradigm selection, step-by-step design, optimization; paradigms: **divide and conquer**, **dynamic programming**, **greedy**, **recursion**
+- Analyze **time** and **space** complexity and compare **worst-, best-, average-case**; implement structures from scratch, translate **pseudocode** to code, apply object-oriented design, debug and test on real datasets
+- Knuth: computer science is the study of algorithms
+# Defining an algorithm
+- A **finite sequence of precise instructions** with a **clear start and end point**; think of a recipe for computers
+- Linear search steps: start at the first element, compare with the target, return the position on a match, otherwise move to the next, repeat until found or the end, **return -1** if not found
+# Finiteness, definiteness, effectiveness
+- **Finiteness**: no infinite loops or endless recursion; every step brings us closer to a result, which distinguishes algorithms from mathematical procedures
+- **Definiteness**: wait 5 minutes, mix for exactly 30 seconds, heat to 180 C, so different people read it identically
+- **Effectiveness**: add two numbers, compare values, store a result, print; not "solve world hunger"
+# Input, output, correctness
+- Input comes from a **specified set**: a random number generator takes zero inputs, addition takes two; output must be **meaningful** (a value, a data structure or a status)
+- **Correct** means the right output for every valid input, matching the specification exactly with no ignored edge cases; correctness comes before efficiency
+# Linear structures with examples
+- Array $[10,25,30,45,60]$: contiguous memory, index access $O(1)$, usually fixed size; linked list $Node_1\to Node_2\to Node_3\to NULL$: $O(n)$ sequential access, dynamic size
+- Every element has a **predecessor** and **successor** except the first and last
+- Stack: push, pop, top (browser back, function calls); queue: enqueue, dequeue, front (print queue, task scheduling)
+# Trees, graphs, hash tables
+- **Trees**: root with children; **BST**: left child less than parent less than right child; **heap**: complete binary tree with parent-child ordering only (no order between siblings), used for priority queues
+- **Graphs**: vertices and edges, arbitrary connections, directed or undirected, may contain cycles
+- **Hash tables**: a hash function maps keys to indices, $O(1)$ average; used in databases, caches, search engines; trade-off: needs a **good hash function**
+# Real-world impact
+- **Search engines**: crawl billions of pages, build a web graph, rank with PageRank, index with hash tables, distributed computing, answer in milliseconds
+- **Social media**: news-feed ranking from user behavior; friend recommendations from mutual connections in social graphs
+- **GPS**: shortest-path algorithms such as **Dijkstra's** find optimal routes
+- Equation: **algorithms + data structures = programs**
+## Lecture2 Algorithm Analysis
+# Simplifying running time
+- Drop **constant factors** and **lower-order terms**: $n^2+100n+500 \to n^2$
+- Logarithms are base-independent; exponentials are not: $a^n = o(b^n)$ when $1 \lt a \lt b$
+# The notations
+- **Big-O**: $f(n)=O(g(n))$ iff $0\le f(n)\le c\,g(n)$ for all $n\ge n_0$
+- **Big-Omega**: $f(n)=\Omega(g(n))$ iff $0\le c\,g(n)\le f(n)$ for all $n\ge n_0$
+- **Big-Theta**: $c_1 g(n)\le f(n)\le c_2 g(n)$, equivalently $O$ **and** $\Omega$
+# Limit test and hierarchy
+- $\lim_{n\to\infty} f/g = 0 \Rightarrow o$; $=c \Rightarrow \Theta$; $=\infty \Rightarrow \omega$
+- $1 \lt \log n \lt n \lt n\log n \lt n^2 \lt n^3 \lt 2^n \lt n!$
+# Counting loops
+- Independent nested loops multiply: $\Theta(n^2)$
+- **Dependent** loops use a sum: $\sum_{i=0}^{n-1} i=\frac{n(n-1)}{2}=\Theta(n^2)$
+# Properties of asymptotics
+- **Transitivity** holds for all five notations; **reflexivity**: $f=\Theta(f)$; symmetry holds only for $\Theta$
+- Polynomials follow the highest exponent: $0.3n+5n^{1.5}+2.5n^{1.75}=O(n^{1.75})$
+# Cost of code constructs
+- Assignments, arithmetic and comparisons are $\Theta(1)$; sequential blocks **add**, keep the dominant term
+- **If-else**: condition plus the worst branch; a dense **switch** compiles to a jump table, $\Theta(1)$
+- Function call: $T(n)=\Theta(1)+T_{body}(n)$, so every function is $\Omega(1)$
+# Loop analysis
+- A for-loop costs $1+(n+1)+n+n=3n+2$ operations, so $\Theta(n)$
+- Outer $n$, inner constant $k$: $\Theta(nk)=\Theta(n)$; three nested loops: $O(n^3)$
+- Mixed bounds: $O(f)+\Theta(g)=O(\max(f,g))$
+# Input size and strict bounds
+- $n$ measures problem scale: array length, string length, vertices and edges; a matrix with $n^2$ entries has size $n$
+- **Little-o** $o$: strictly slower, $n=o(n^2)$; **little-omega** $\omega$: strictly faster, $n^2=\omega(n)$; use **L'Hopital's rule** when both go to infinity
+- Logarithms: $\log_b n=\ln n/\ln b$, so all are $\Theta(\log n)$
+# Running time basics
+- $T(n)$ expresses time as a function of input size, independent of hardware; $3n^2\to n^2$; keep only the **dominant term**
+- Big-O is read as worst case or "at most", Big-Omega as best case or "at least", Big-Theta as the exact growth rate
+# Code costs in detail
+- A fixed sequence of $\Theta(1)$ statements (such as swapping two variables) stays $\Theta(1)$; $O(n)+O(n)=O(n)$; $\Theta(n^2)+\Theta(n)+\Theta(1)=\Theta(n^2)$
+- A long if-else chain over $N$ branches costs $O(N)$ comparisons; a dense switch is $\Theta(1)$
+- Loops: $n\times n$ is $\Theta(n^2)$; outer $n$ with inner $m$ is $O(nm)$; dependent bounds need a sum
+- An empty function call is still $\Omega(1)$
+## Lecture3 Data Structures - Lists
+# List ADT and memory
+- A **linearly ordered sequence**; operations: access, insert, delete, replace at position $k$
+- Arrays: $\text{address}(i)=\text{base}+i\cdot\text{size}$ gives $O(1)$ access; **linked** allocation grows dynamically
+# Singly and doubly linked lists
+- **SLL**: insert and delete at front $O(1)$; at back $O(1)$ only with a **tail pointer** (delete back is $O(n)$)
+- **DLL**: extra **prev** pointer makes deleting a known node $O(1)$ at the cost of memory
+# Dynamic arrays
+- **Doubling** capacity gives **amortized** $O(1)$ append; middle insert or delete is $O(n)$
+- Space for $n=1000$ ints (64-bit pointers): array 4 KB, SLL 12 KB, DLL 20 KB
+# Allocation strategies
+- **Contiguous**: cache-friendly, but fixed size; **linked**: dynamic, but pointer chasing and cache misses; **indexed**: index block of pointers, $O(1)$ access with flexible growth
+# SLL implementation details
+- Insert front: set $new.next=head$ **before** $head=new$; delete back needs the predecessor of the tail
+- Edge cases: empty list, single node, null head or tail
+# DLL operations
+- Insert before node $x$: $new.prev=x.prev$, $new.next=x$, fix $x.prev.next$, then $x.prev=new$
+- Delete a known node: relink both neighbors, then free it; uses: browser history, undo/redo, **LRU caches**
+# Variations
+- **Circular** lists: tail points to head (round-robin scheduling); **unrolled** lists: each node holds a block, giving $O(n/B)$ block traversal
+- Rule: arrays for random access, linked lists for frequent insert or delete at known positions
+# Complexity: SLL, DLL and arrays
+- Access and search: $O(n)$ for SLL and DLL; array access $O(1)$, sorted search $O(\log n)$
+- Insert or erase at head or tail: $O(1)$ for both lists; insert before or erase a known node: $O(1)$ in a DLL, $O(n)$ in an SLL
+- Array insert or delete at front or middle: $O(n)$ shifts; at the end: amortized $O(1)$
+# Why study lists
+- Foundation for **stacks, queues, graphs** (adjacency lists), trees, heaps and hash tables; enables **dynamic sizing**
+- Operations at position $k$: access, insert (shift forward), delete (shift back), replace (size unchanged)
+# SLL limitations and DLL structure
+- SLL: no backward traversal and no predecessor lookup; a **tail pointer** makes back insertion $O(1)$
+- DLL node: **prev**, data, **next**; first prev and last next are NULL; one extra pointer per node
+# Data structures and ADTs
+- A data structure pairs a logical arrangement of data with operations (library analogy: books, classification system, borrowing and finding)
+- **ADT**: what the operations do; **implementation**: how they are coded and stored; **atomic** variables hold one value each, **structured** data holds many under one name
+- List order follows programmer intention, not element values
+# Allocation trade-offs
+- Arrays: $\text{address}(i)=\text{base}+i\cdot\text{size}$, spatial locality, but fixed size, copy on resize, waste or overflow
+- Linked: no resize copy penalty, but $O(n)$ traversal, more cache misses, pointer overhead
+- Indexed: an index block of pointers combines $O(1)$ access with flexible resizing for extra memory
+# SLL in detail
+- Head is the sole entry point; head NULL means empty; the tail node's next is NULL; keep **size** and **tail** for $O(1)$ back insertion
+- Insert back: link $tail\to next=new$, then advance tail; an empty list sets head = tail = new
+- Delete front: check head, save temp, advance head, free temp
+- Delete back: find the predecessor, set its next to NULL, update tail; a single node sets head and tail to NULL
+# Space and dynamic arrays
+- Pointers are 4 bytes (32-bit) or 8 bytes (64-bit); SLL adds about 50 to 100 percent overhead, DLL 100 to 200 percent
+- $n=1000$ four-byte ints: array 4 KB, SLL 12 KB, DLL 20 KB
+- Dynamic arrays (std::vector): contiguous, cache prefetching, amortized $O(1)$ append; a middle insert averages $n/2$ shifts
+# Circular and unrolled lists
+- Circular: tail next = head, traversal stops on returning to the start, head changes update the tail's next; round-robin scheduling and streaming buffers
+- Unrolled: a node splits when full and merges when underfull; $O(n/B)$ block traversal when $B$ matches the cache line
+## Lecture4 Stacks and Queues
+# Stack: **LIFO**
+- **Push**, **Pop**, **Top** are all $O(1)$; **underflow** = pop on empty, **overflow** = push on full
+- Uses: browser back button, undo/redo, the **call stack**
+# Amortized resizing
+- Copies over $n$ pushes: $1+2+4+\dots+n=2n-1$
+- Amortized cost per push: $\frac{2n-1}{n}=O(1)$
+# Queue: **FIFO** and the ring buffer
+- Enqueue at **rear**, dequeue at **front**; circular indexing: $\text{next}=(i+1)\bmod N$
+- Distinguish **full** from **empty** with a **count** or a **reserved gap slot**
+# Applications and relatives
+- **Balanced parentheses**: push openers, pop and match closers, stack must end empty
+- **RPN**: $5\;3\;+\;2\;*\;4\;-\;=12$; a **deque** works at both ends; a **priority queue** removes by key
+# Stack boundaries and shared arrays
+- Array stack: $top=-1$ when empty; push needs $top \lt N-1$; guard pops with **isEmpty()**
+- Two stacks in one array: stack 1 grows right, stack 2 grows left; overflow only when $top_1+1=top_2$
+# Linked stack vs. array stack
+- Linked: top is the **head**, strict $O(1)$, no fixed overflow, one pointer per node
+- Array: better **cache locality**, no pointer overhead
+# Balanced parentheses
+- Push openers; on a closer, pop and match; errors: **mismatched types**, **premature closing**, **unclosed opener**
+- Trace of { [ ( ) ] }: stack grows to 3, then shrinks to empty, so it is balanced
+# RPN evaluation
+- Operand: push; operator: pop right operand first, then left, compute, push the result
+- $5\;3\;+\;2\;*\;4\;-$: $5+3=8$, $8\cdot2=16$, $16-4=12$
+# Circular queue and linked queue
+- **Crawling array** problem: rear hits the end though front slots are free; shifting costs $O(n)$
+- Expansion "unrolls": $new[i]=old[(front+i)\bmod N]$; linked queue keeps **front** and **rear** pointers
+# Round robin, deques, priority queues
+- Round robin: dequeue, run for quantum $t$, re-enqueue; **deque**: insertFront, insertRear, deleteFront, deleteRear
+- Priority queue: unsorted array $O(1)$ enqueue and $O(n)$ dequeue; **binary heap**: $O(\log n)$ both
+# Execution traces
+- Array stack (capacity 5): Push 10, 20, 30 gives $top=2$; Pop returns 30 so $top=1$; Top returns 20; Push 40 gives $[10,20,40]$
+- Circular queue (capacity 5): enqueue 10, 20, 30, 40; dequeue twice; enqueue 50, 60: $rear$ **wraps** to 0, giving $[60,-,30,40,50]$; enqueue 70: **full**, $count=5$
+# Complexity summary
+- Push, Pop, Top, Enqueue, Dequeue, Peek, isEmpty: **$O(1)$** worst case (static array, linked list) or amortized (dynamic array); auxiliary space $O(1)$, total space $O(n)$
+# Master comparison of linear structures
+- **Array stack**: call stack, undo history; **linked stack**: unbounded LIFO, compiler parsing
+- **Circular queue**: OS scheduling, network ring buffers; **linked queue**: unbounded FIFO, server event loops; **deque**: work-stealing schedulers
+# Stack and queue ADT operations
+- Stack: **Push(x)**, **Pop()**, **Top()**, isEmpty, isFull, Size; queue: **Enqueue(x)**, **Dequeue()**, **Front()**, isEmpty, isFull, Size
+- Restricted access guarantees $O(1)$ and models sequential workflows
+# Real-world stacks and queues
+- Stacks: browser back button (forward stack cleared on a new page), undo and redo, the runtime **call stack** of activation records
+- Queues: print spoolers, OS schedulers, web server requests; **I/O buffering** keeps a fast CPU from stalling on slow disks and printers
+- Router interfaces buffer **network packets** in FIFO ring buffers so bursts of traffic do not drop packets
+# Why restrict access?
+- General lists allow insertion and deletion at any index; restricted structures fix **where** items go, which simplifies reasoning and guarantees $O(1)$
+- Stack: one end (top); queue: enqueue at rear, dequeue at front; **deque**: both ends
+# Array stack workflow
+- Layout: array of capacity $N$ and $top=-1$; push: check not full, $top=top+1$, store; pop: check not empty, read, $top=top-1$
+- Top/Peek is read-only; underflow means $top=-1$; overflow means $top=N-1$; prevent by resizing or linked storage
+- Trace (capacity 5): push 10, 20, 30; pop returns 30; top returns 20; push 40
+# Array vs. linked stack
+- Array: contiguous, fixed or amortized, no pointer overhead, excellent cache locality; linked: heap nodes, unbounded, 4 or 8 bytes per item, poor locality, strict $O(1)$
+- Resizing: allocate $2N$, copy all elements, free the old array; total copies $1+2+4+\dots+n=2n-1$
+# Queue array mechanics
+- Empty: $front=-1$, $rear=-1$; enqueue advances rear (and sets front to 0 if empty); dequeue resets both to $-1$ when the queue empties; one element means $front=rear$
+- Crawling: shifting left on each dequeue costs $O(n)$; the fix is the **ring buffer** with $(rear+1)\bmod N$
+- Full vs. empty: keep a **count** (uses all $N$ slots) or a **reserved gap slot** (max $N-1$, no counter)
+# Linked queue and unrolling
+- Front pointer for $O(1)$ dequeue, rear pointer for $O(1)$ enqueue; reversing the roles would need $O(n)$ to find the predecessor
+- Unrolling a wrapped array: $new[i]=old[(front+i)\bmod N]$, then $front=0$, $rear=N-1$; a raw copy corrupts the order
+# Parentheses and RPN examples
+- Trace of { [ ( ) ] }: push {, [, (; pop on ), ], }; stack empty at the end; errors: ( [ ) ] mismatch, ( ) ] underflow, ( ( ) unclosed
+- RPN benefits: no ambiguity, no brackets, mirrors CPU operand stacks; second example: $1\;2\;3\;+\;4\;5\;6\;*\;-\;7\;*\;+\;-\;8\;9\;*\;+$
+## Lecture5 Recurrences & Divide and Conquer
+# Anatomy of a recurrence
+- $T(n)=a\,T(n/b)+f(n)$: **a** calls, size **n/b**, **f(n)** divide and combine work
+- Leaves: $a^{\log_b n}=n^{\log_b a}$, the **critical exponent**
+# The three cases
+- **Case 1**: $f(n)=O\!\left(n^{\log_b a-\varepsilon}\right)\Rightarrow T(n)=\Theta\!\left(n^{\log_b a}\right)$
+- **Case 2**: $f(n)=\Theta\!\left(n^{\log_b a}\right)\Rightarrow T(n)=\Theta\!\left(n^{\log_b a}\log n\right)$
+- **Case 3**: $f(n)=\Omega\!\left(n^{\log_b a+\varepsilon}\right)$ and $a f(n/b)\le c f(n)$, $c \lt 1\Rightarrow T(n)=\Theta(f(n))$
+# Worked examples
+- Binary search: $T(n)=T(n/2)+1=\Theta(\log n)$
+- MergeSort: $T(n)=2T(n/2)+n=\Theta(n\log n)$
+- Karatsuba: $T(n)=3T(n/2)+n=\Theta\!\left(n^{\log_2 3}\right)\approx\Theta(n^{1.585})$
+# When it does **not** apply
+- Unequal splits: $T(n)=T(n/3)+T(2n/3)+n$
+- Shrink by subtraction: $T(n)=2T(n-1)+1$; gap case: $T(n)=2T(n/2)+n\log n$
+# Recursive code to recurrence
+- Read it off control flow: **calls** give $a$, **shrink** gives $b$, **local work** gives $f(n)$; always include a **base case** $T(1)=\Theta(1)$
+# Method 1: expansion
+- $T(n)=T(n/2)+1=T(n/2^k)+k$; stop when $n/2^k=1$, so $k=\log_2 n$
+- MergeSort: $T(n)=2^kT(n/2^k)+kn=nT(1)+n\log_2 n$
+# Method 2: recursion trees
+- Level $k$ has $a^k$ nodes of cost $f(n/b^k)$: $T(n)\approx\sum_k a^k f(n/b^k)$ plus leaves
+- $2T(n/2)+n$: flat levels, $\Theta(n)\cdot\Theta(\log n)$; $T(n/2)+n$: $n+\frac n2+\frac n4+\dots\lt 2n$, so $\Theta(n)$
+# Method 3: substitution
+- Guess $T(n)\le cn\log_2 n$, substitute: $cn\log_2 n-(c-1)n\le cn\log_2 n$ for $c\ge1$
+- **Workflow**: guess, assume, substitute, choose constants, check base case
+# Practice and exam checklist
+- $8T(n/2)+n^2$: Case 1, $\Theta(n^3)$; $2T(n/2)+n^3$: Case 3, $\Theta(n^3)$; $T(n/3)+1$: Case 2, $\Theta(\log n)$
+- Identify $a,b,f$; compute $p=\log_b a$; compare **f(n)** with $n^p$; state the case; **check regularity** in Case 3
+# When the Master Theorem fails
+- Unequal splits, **subtraction** shrink, the $n\log n$ **gap**, irregular splits such as quicksort's $T(n)=T(n-1)+\Theta(n)$
+- Fallbacks: **recursion tree** and **substitution**
+# Common mistakes
+- A recurrence that does not match the code; **forgetting the base case**; comparing $f(n)$ with $n$ instead of $n^{\log_b a}$; ignoring **regularity** in Case 3
+# Divide and conquer
+- **Divide**, **conquer**, **combine**; cost: $a$ recursive copies, size $\approx n/b$, non-recursive work $f(n)$
+- Tree height $\approx\log_b n$; level $k$ has $a^k$ nodes; leaves $a^{\log_b n}=n^{\log_b a}$
+# Recursion vs. iteration
+- Pipeline: recursive algorithm, **recurrence**, solution method, asymptotic bound, design insight
+- Iterative: count loops directly; recursive: cost on $n$ uses costs on smaller inputs; sequence example $a_n=a_{n-1}+1$ with $a_0=1$; running-time example $T(n)=2T(n/2)+n$
+# Modeling assumptions
+- Always give a **base case** $T(1)=\Theta(1)$; assume $n=b^k$ for clean algebra; floors and ceilings rarely change the asymptotics
+- The recurrence must match the algorithm, not just look like a familiar form
+# Method comparison
+- **Expansion**: concrete and good for patterns, but messy and still needs a justification; **recursion tree**: draw, label work, sum each level, find height and leaves, add root + internal levels + leaves
+- **Substitution**: rigorous, handles recurrences outside the Master Theorem, and shows how constants matter
+# Case intuitions
+- Case 1: work grows toward the leaves; Case 2: every level adds about the same; Case 3: the top dominates and deeper levels form a shrinking geometric tail
+- Case 3 check: $2(n/2)^2=n^2/2\le c\,n^2$ with $c=1/2$; Karatsuba replaces four half-size multiplications by three, beating $\Theta(n^2)$
+## Lecture6 Search Algorithms
+# Linear search
+- Scans in order; best $\Theta(1)$, worst $\Theta(n)$, average successful $\frac{n+1}{2}$
+# Binary search
+- Needs **sorted** data with **random access**; $mid=lo+\left\lfloor\frac{hi-lo}{2}\right\rfloor$ avoids overflow
+- $T(n)=T(n/2)+\Theta(1)$, worst case $\lfloor\log_2 n\rfloor+1$ comparisons
+- Invariant: if $k$ is in $A$, it lies in $A[lo..hi]$
+# Variants and jump search
+- $\text{count}(k)=\text{upper\_bound}(k)-\text{lower\_bound}(k)$ in $\Theta(\log n)$
+- **Jump search** with block size $\sqrt n$ costs $\Theta(\sqrt n)$
+# Hash tables and trees
+- Hash search: expected $\Theta(1)$, worst $\Theta(n)$; BST: $\Theta(\log n)$ if **balanced**, $\Theta(n)$ if not
+# Search model and costs
+- Input: collection and key; output: position or **NOT_FOUND**; costs: **comparisons**, **probes**, memory, updates
+- Engineering focus: **guarantee** the worst case, **estimate** the average case
+# When to use linear search
+- Small $n$, unsorted or streaming data, rare queries, **linked lists**
+- Variants: first occurrence, all occurrences, search with a predicate
+# Binary search pitfalls
+- **Midpoint overflow**, infinite loops (update must remove mid), mixed interval styles, **duplicates**
+- Comparisons at $n=10^6$: linear $10^6$ vs binary $20$; at $n=10^9$: $30$
+- Not enough when data is unsorted (sorting costs $\Theta(n\log n)$), updates are frequent, or the structure is a linked list
+# Comparison summary
+- Linear $\Theta(n)$; binary $\Theta(\log n)$; hash expected $\Theta(1)$; balanced BST $\Theta(\log n)$ with ordered traversal
+- **Rule of thumb**: more structure, faster search, but pay to build and maintain it
+# Direct addressing vs. hashing
+- Direct addressing: the key is the index, $O(1)$ worst case, but only for small key universes
+- Hashing maps $h(k)\in\{0,\dots,m-1\}$; **collisions** follow from the pigeonhole principle
+# Hash and BST complexity
+- Hash search, insert and delete: expected $\Theta(1)$, worst $\Theta(n)$; resize is occasional $\Theta(n)$ but **amortized**
+- Balanced BST: height $\Theta(\log n)$; unbalanced: $\Theta(n)$; **self-balancing** trees keep it logarithmic
+# Binary search correctness
+- Invariant: if $k$ occurs, it lies in $A[lo..hi]$; if $A[mid]\lt k$ discard everything up to mid, if $A[mid]\gt k$ discard everything from mid
+- Halving until one candidate remains: $n/2^t=1$, so $t=\log_2 n$; the recursive version uses $O(\log n)$ stack
+# Lower and upper bound
+- $\text{lower\_bound}$: first $A[i]\ge k$; $\text{upper\_bound}$: first $A[i]\gt k$; lower bound is also the **sorted insertion position**
+# Search problem and costs
+- Input: collection $S$ and key $k$; output: index, reference or record, else **NOT_FOUND**
+- Unsorted: inspect everything; sorted: discard half; hash: compute the likely location, e.g. $h(12)=2$
+- Fast search needs extra structure first, and update costs matter too
+# Linear search details
+- Pseudocode: for $i=0$ to $n-1$: if $A[i]=k$ return $i$; otherwise NOT_FOUND; the first match is returned, so duplicates are handled
+- Best 1, worst $n$, average successful $\frac{n+1}{2}$, unsuccessful $n$; works on arrays, lists, files, streams
+# Binary search traces
+- Search 23 (found): each comparison narrows $[lo,hi]$ until $A[mid]=23$; search 10 (missing): narrow until $lo\gt hi$
+- Rule: $[lo,hi]$ holds the candidates, loop while non-empty, each update removes mid
+# Scale comparison
+- $n=16$: 16 vs 4; $n=1024$: 1024 vs 10; $n=10^6$: $10^6$ vs 20; $n=10^9$: $10^9$ vs 30
+- The average case of binary search is also $\Theta(\log n)$
+# Hash tables and BSTs recap
+- Load factor $\alpha=n/m$; chaining: expected $\Theta(1+\alpha)$; open addressing: linear, quadratic or double hashing, with **tombstones** on delete
+- BST: left subtree smaller, right larger; search follows one root-to-leaf path
+- Hash tables are fastest for exact match but **do not preserve order**
+## Lecture7 Sorting Algorithms
+# Properties
+- **Stable**, **in-place**, **adaptive**, **comparison-based**; Big-O alone is not enough
+# Quadratic sorts
+- **Bubble**: best $O(n)$ with early exit; **Selection**: at most $n-1$ swaps, not stable
+- **Insertion**: $\Theta(n+\text{inversions})$, fast on nearly sorted data
+# Merge sort
+- $T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)$ always; stable; needs $\Theta(n)$ extra space
+# Quicksort
+- Balanced: $2T(n/2)+\Theta(n)=\Theta(n\log n)$; unbalanced: $T(n-1)+\Theta(n)=\Theta(n^2)$
+- Pivot choices: **random**, **median-of-three**; **introsort** falls back to heapsort
+# Why sort, and the problem
+- Preprocessing for binary search, database **ORDER BY**, geometry, scheduling; output is a **permutation** in nondecreasing order
+- Costs: comparisons, swaps, extra memory, recursion depth
+# Bubble sort
+- Adjacent swaps; after pass $p$ the $p$ largest elements are in place; **early-exit flag** gives best case $O(n)$
+- Worst-case comparisons: $(n-1)+(n-2)+\dots+1=\Theta(n^2)$
+# Selection and insertion sort
+- Selection: always $\Theta(n^2)$ comparisons, at most $n-1$ swaps; invariant: $A[0..i-1]$ holds the $i$ smallest
+- Insertion: use $A[j]\gt key$ for **stability**; an **inversion** is a pair $i\lt j$ with $A[i]\gt A[j]$
+# Merge sort details
+- **Merge** two sorted halves with two pointers, left first on ties; correctness by **induction**
+- Master: $a=2,b=2,f=\Theta(n)$ so $\Theta(n\log n)$; natural for linked lists and external sorting
+# Quicksort details
+- **Lomuto partition**: pivot $A[high]$, scan with $A[j]\le pivot$; recursion stack $O(\log n)$ expected, $O(n)$ worst
+- Tuning: insertion sort on small subarrays, recurse on the smaller side first
+# Comparison table
+- Bubble and insertion: stable and adaptive (bubble with flag); selection and quick: not stable
+- Merge: stable, not in-place on arrays; quick: in-place; worst cases: quick $O(n^2)$, the rest as listed
+# When to use which sort
+- Quadratic sorts: tiny arrays, nearly sorted data (insertion), few writes (selection), teaching
+- Quick: fast on arrays thanks to cache locality; merge: predictable worst case and stability
+- Correctness checks: output is **sorted**, a **permutation** of the input, equal-key behavior is specified, boundaries handled
+# Stability and invariants
+- Insertion invariant: $A[0..i-1]$ is sorted at the start of iteration $i$; selection invariant: $A[0..i-1]$ holds the $i$ smallest
+- Merge sort is stable only if the left element is copied first on ties; the in-place quicksort is not stable
+# Sorting roadmap and properties
+- Roadmap: basics, quadratic sorts, merge and quick, heap sort, linear-time sorts (counting, radix, bucket)
+- Properties: stable, in-place, adaptive, **online**, comparison-based, **external-memory**; two $O(n\log n)$ sorts can differ in memory, stability and constants
+- Cost measures: comparisons, swaps or moves, extra memory, recursive calls and stack depth
+# Bubble sort details
+- Pseudocode: pass $=1..n-1$, inner loop $i=0..n-pass-1$, swap if $A[i]\gt A[i+1]$, break if no swap
+- Invariant: completed passes leave the largest elements sorted at the end; after $n-1$ passes everything is sorted
+- Best $O(n)$, average and worst $O(n^2)$, space $O(1)$, stable, adaptive only with the flag
+# Selection sort details
+- Scan the unsorted suffix for the minimum index, then swap it into position $i$; best, average and worst are all $O(n^2)$
+- Does not reduce comparisons on sorted data; at most $n-1$ swaps; not stable because a swap can jump over an equal key
+# Insertion sort details
+- Shift larger items right, then drop the key in place; initialization: one element is sorted; termination at $i=n$
+- Best $O(n)$, average and worst $O(n^2)$; one shift per inversion; often the base case in hybrid sorts
+# Merge sort details
+- Divide to size 1, sort while merging upward; merge copies the smaller front with $L[i]\le R[j]$ first, then copies the leftovers
+- Correctness by induction: base size 0 or 1; hypothesis: halves are sorted; step: MERGE keeps all elements
+- Recursion tree: $\log_2 n$ levels with $\Theta(n)$ each; best = average = worst; needs $\Theta(n)$ space
+# Quicksort details
+- Partition puts the pivot in its **final position**, left $\le$ pivot, right $\ge$ pivot; then recurse on both sides
+- Lomuto: pivot $A[high]$, $i=low-1$, scan $j$, swap $A[i+1]$ with the pivot, return $i+1$
+- Pivots: first or last (risky on sorted input), random, median-of-three; **introsort** switches to heapsort; recurse on the smaller side or eliminate tail recursion
+# Sort comparison table
+- Bubble: $O(n)$, $O(n^2)$, $O(n^2)$; stable, in-place, adaptive with the flag
+- Selection: $O(n^2)$ in all cases; not stable; in-place; not adaptive
+- Insertion: $O(n)$, $O(n^2)$, $O(n^2)$; stable, in-place, adaptive
+- Merge: $O(n\log n)$ in all cases; stable; not in-place for arrays
+- Quick: $O(n\log n)$, $O(n\log n)$, $O(n^2)$; not stable; in-place
+## Lecture8 Hash Tables
+# Dictionary ADT
+- Key-value pairs: **insert**, **search**, **delete**, **update**; **direct addressing** wastes memory when $U\gg n$
+# Hash functions
+- **Division method**: $h(k)=k\bmod m$; example $m=7$: $42\bmod 7=0$
+- **Polynomial** string hash: $c\,p^2+a\,p+t$ keeps character order
+# Load factor and chaining
+- **Load factor** $\alpha=n/m$; collisions are unavoidable (**pigeonhole**)
+- **Chaining**: expected search $\Theta(1+\alpha)$, worst $\Theta(n)$
+# Open addressing
+- Linear: $(h(k)+i)\bmod m$; quadratic: $(h(k)+i^2)\bmod m$; double: $(h_1(k)+i\,h_2(k))\bmod m$
+- Linear probing suffers **primary clustering**; deletion needs **tombstones**
+# Why not search a list?
+- Unsorted list $O(n)$; sorted array $O(\log n)$ search but shifting on updates; balanced tree $O(\log n)$ and ordered; hash $O(1)$ expected, **unordered**
+# Hash function requirements
+- **Deterministic**, **fast**, **uniform enough**, **consistent with equality**; table size interacts with the function: primes for the division method
+- Polynomial hash code: $\text{hash}\leftarrow\text{hash}\cdot p+\text{ord}(ch)$, then $\bmod m$
+# Chaining vs. open addressing
+- Chaining: load factor can exceed $1$, easy deletion, pointer overhead; open addressing: $\alpha\lt1$, cache-friendly, needs tombstones
+- Chaining costs: search $O(1+\alpha)$, space $O(n+m)$
+# Resizing and universal hashing
+- **Rehash** when $\alpha$ crosses a threshold: allocate about double and reinsert with the new $m$; amortized efficient
+- **Universal hashing** picks $h$ randomly so $\Pr[h(a)=h(b)]$ is small; **cryptographic** hashes are slower by design
+# Applications and worked example
+- Python dict, Java HashMap, C++ unordered_map; **word counts**, **symbol tables**, **memoization caches**
+- $m=7$, keys 10, 21, 32, 4, 15: slot 4 holds $32\to4$, $\alpha=5/7\approx0.714$
+# Worked examples: chaining and probing
+- $m=5$, $h(k)=k\bmod 5$, keys 20, 35, 42, 27, 17, 52: bucket 0 holds $[20,35]$, bucket 2 holds $[42,27,17,52]$
+- Linear probing, $m=10$: 52 hashes to slot 2 (taken by 42), probes to slot 3 and starts a **cluster**
+- Keys 11, 21, 31, 41 share home slot 1 and fill slots $1\dots4$: **primary clustering**
+# Design checklist and common mistakes
+- Estimate $n$, identify the key type, decide if **order** is needed, set a resize threshold, define safe deletion
+- Mistakes: ignoring key parts in $h$, resizing too late, breaking equality and hash consistency, wrong open-addressing deletes, expecting sorted order
+- Probe lengths rise sharply as $\alpha\to1$, so **resize early**
+# Division method and strings
+- $m=7$: $42\bmod7=0$, $18\bmod7=4$, $66\bmod7=3$; a poor $m$ causes systematic collisions on patterned keys
+- $\text{hash}(\text{cat})=c\,p^2+a\,p+t$, so cat and tac differ, unlike summing ASCII values
+# Open addressing details
+- **Tombstones** keep probe paths intact after a deletion; rebuild periodically to clear them
+- Quadratic probing reduces primary clustering; double hashing varies the step size per key
+# Dictionary ADT and examples
+- Key-value pairs: **insert**, **search**, **delete**, **update**; examples: username to profile, word to frequency, variable to address, student ID to record, URL to cached page
+- Direct addressing: key $0..U-1$ stored at that index, $O(1)$ worst case, wasteful when $U\gg n$
+# Hashing anatomy
+- Parts: **key space**, **hash function**, **buckets** (size $m$), **collision policy**; equal keys must give equal hash codes
+- Operations: search computes $h(k)$ and inspects the bucket or probe sequence; insert updates if present; delete must not break future searches
+# Chaining in detail
+- Insert at the chain front; an unsuccessful search scans the whole chain; delete rewires next pointers
+- Costs: search and delete $O(1+\alpha)$, insert $O(1)$, worst $O(n)$; space $O(n+m)$
+- Bucket choices: linked list, dynamic array (cache-friendly), balanced tree (long chains)
+# Table size and kinds of hashing
+- Primes (e.g. 101) in division-method examples; powers of two (e.g. 128) with strong bit mixing; avoid patterns in low-level bits
+- Table hashing: fast, outputs an index; cryptographic: slower by design, fixed-size digest for integrity and passwords
+- Java needs consistent hashCode() and equals(); JavaScript has Map and Set
+# Case studies
+- Word counter: increment table[word] or set it to 1; compiler symbol tables map identifiers to types and scopes (one table per scope or a stack of tables)
+- Caches and memoization: a hit returns immediately, a miss computes then stores; eviction policy is separate
+# Practice exercises
+- $m=7$, keys 10, 21, 32, 4, 15 (chaining): slots 0 to 6 hold 21, 15, empty, 10, $32\to4$, empty, empty; $\alpha\approx0.714$; longest chain 2
+- Keys 11, 21, 31, 41 with $m=10$ probe 1; 1, 2; 1, 2, 3; 1, 2, 3, 4: a contiguous block that lengthens later probes
+</script>
+<script type="text/plain" id="qd">
+## Lecture1 Introduction to Algorithms and Data Structures
+### Part 1 · Algorithms
+Which property says an algorithm must stop after finitely many steps? ;; Definiteness ;; Finiteness ;; Effectiveness ;; 1
+An algorithm is correct if it ;; passes the test cases ;; runs fastest ;; gives the right output for every valid input ;; 2
+An instruction like "add some water" violates ;; finiteness ;; definiteness ;; output ;; 1
+A random number generator shows an algorithm can have ;; zero inputs ;; no output ;; infinite steps ;; 0
+Which is an effective instruction? ;; Be creative ;; Solve world hunger ;; Compare two values ;; 2
+An instance is ;; a loop ;; a specific input to a problem ;; a data structure ;; 1
+According to the notes, without correctness ;; efficiency is meaningless ;; efficiency still matters most ;; nothing changes ;; 0
+Finiteness distinguishes algorithms from ;; mathematical procedures that may never end ;; sorting routines ;; data structures ;; 0
+An algorithm's output must be ;; empty ;; always a number ;; at least one result ;; 2
+Replacing "wait a little while" with "wait 5 minutes" shows ;; effectiveness ;; definiteness ;; finiteness ;; 1
+### Part 2 · Data structures
+Linear search on an unsorted array costs ;; $O(1)$ ;; $O(\log n)$ ;; $O(n)$ ;; 2
+Which structure gives $O(1)$ average lookup through a computed index? ;; Hash table ;; Sorted array ;; Linked list ;; 0
+A data structure is ;; an algorithm ;; a programming language ;; a way of organizing and storing data for efficient use ;; 2
+A sorted array with binary search costs ;; $O(n)$ ;; $O(\log n)$ ;; $O(1)$ ;; 1
+Which is a linear data structure? ;; Linked list ;; Heap ;; Graph ;; 0
+In a BST, the left child is ;; greater than the parent ;; less than the parent ;; equal to the parent ;; 1
+A queue follows ;; LIFO ;; priority only ;; FIFO ;; 2
+Arrays store elements in ;; contiguous memory ;; scattered nodes ;; hash buckets ;; 0
+A heap is a ;; sorted list ;; complete binary tree with parent-child ordering ;; graph with cycles ;; 1
+Average hash table lookup costs ;; $O(n)$ ;; $O(\log n)$ ;; $O(1)$ ;; 2
+### Part 3 · Real world
+Which algorithm do GPS apps use for shortest routes? ;; PageRank ;; Dijkstra's algorithm ;; Binary search ;; 1
+Heaps are ;; complete binary trees with a parent-child ordering ;; sorted arrays ;; hash tables ;; 0
+PageRank is used by ;; GPS to route ;; search engines to rank pages ;; compilers ;; 1
+Friend recommendations rely on ;; social network graphs ;; sorted arrays ;; stacks ;; 0
+Hash tables in search engines are used for ;; drawing maps ;; ranking by hand ;; fast content indexing ;; 2
+Which structure models users and their relationships? ;; Queue ;; Graph ;; Array ;; 1
+Heaps are commonly used to implement ;; priority queues ;; stacks ;; hash functions ;; 0
+Dijkstra's algorithm finds ;; shortest paths ;; sorted order ;; hash codes ;; 0
+News feeds are ranked using ;; array indices ;; user behavior and interactions ;; stack depth ;; 1
+Answering searches over billions of pages in milliseconds relies on ;; only linear search ;; no data structures ;; graphs, hash lookups and ranking ;; 2
+## Lecture2 Algorithm Analysis
+### Part 1 · Notation
+$f(n)=\Theta(g(n))$ holds exactly when ;; $f=O(g)$ and $f=\Omega(g)$ ;; $f=o(g)$ ;; $f=O(g)$ only ;; 0
+If $\lim f/g=0$, then ;; $f=\omega(g)$ ;; $f=\Theta(g)$ ;; $f=o(g)$ ;; 2
+$f=\Omega(g)$ means ;; f grows no faster than g ;; f grows at least as fast as g ;; f grows strictly slower ;; 1
+Which pair is correct? ;; $n^2=o(n)$ ;; $n=\omega(n^2)$ ;; $n=o(n^2)$ ;; 2
+Transitivity holds for ;; all five notations ;; only Big-O ;; only Big-Theta ;; 0
+$\lim f/g=c$ with $0\lt c\lt\infty$ means ;; $f=o(g)$ ;; $f=\Theta(g)$ ;; $f=\omega(g)$ ;; 1
+The constants $c$ and $n_0$ in Big-O must be ;; negative ;; zero ;; positive ;; 2
+Big-Theta is ;; a lower bound only ;; an upper bound only ;; a tight bound ;; 2
+$f=o(g)$ means ;; f grows strictly slower ;; f grows strictly faster ;; the same rate ;; 0
+Which notation is symmetric? ;; $O$ ;; $\Theta$ ;; $\Omega$ ;; 1
+### Part 2 · Counting code
+$\sum_{i=0}^{n-1} i$ equals ;; $n(n-1)/2$ ;; $n^2$ ;; $n\log n$ ;; 0
+Which notation is symmetric? ;; Big-O ;; Big-Omega ;; Big-Theta ;; 2
+Two nested loops over $n$ cost ;; $\Theta(n^2)$ ;; $\Theta(n)$ ;; $\Theta(\log n)$ ;; 0
+$O(n)+O(n)$ equals ;; $O(n^2)$ ;; $O(n)$ ;; $O(2^n)$ ;; 1
+A swap of two variables costs ;; $\Theta(n)$ ;; $\Theta(\log n)$ ;; $\Theta(1)$ ;; 2
+A for-loop with a $\Theta(1)$ body costs ;; $\Theta(n)$ ;; $\Theta(1)$ ;; $\Theta(n^2)$ ;; 0
+An if-else costs the condition plus ;; both branches summed ;; the executed branch ;; the shorter branch always ;; 1
+$\sum_{i=0}^{n-1} i$ is ;; $\Theta(n)$ ;; $\Theta(n^2)$ ;; $\Theta(\log n)$ ;; 1
+An outer loop of $n$ with a constant inner loop costs ;; $\Theta(n)$ ;; $\Theta(n^2)$ ;; $\Theta(2^n)$ ;; 0
+A long if-else chain with $N$ branches costs ;; $O(1)$ ;; $O(N)$ ;; $O(\log N)$ ;; 1
+### Part 3 · Properties
+Exponentials are ;; base-independent ;; base-dependent: $2^n=o(3^n)$ ;; always $\Theta(n)$ ;; 1
+A dense switch statement compiles to a jump table costing ;; $\Theta(1)$ ;; $\Theta(N)$ ;; $\Theta(\log N)$ ;; 0
+Which statement about logarithms is true? ;; Base changes the growth class ;; They grow faster than $n$ ;; $\log_2 n$ and $\log_{10} n$ are both $\Theta(\log n)$ ;; 2
+Fastest growth among these ;; $n^3$ ;; $2^n$ ;; $n\log n$ ;; 1
+$n^2+100n+500$ simplifies to ;; $n^2$ ;; $n$ ;; $500$ ;; 0
+Every function call has lower bound ;; $\Omega(n)$ ;; $\Omega(1)$ ;; none ;; 1
+Reflexivity says ;; $f=o(f)$ ;; $f=\omega(f)$ ;; $f=\Theta(f)$ ;; 2
+$a^n=o(b^n)$ when ;; $a\gt b\gt1$ ;; $1\lt a\lt b$ ;; $a=b$ ;; 1
+Which grows slowest? ;; $n!$ ;; $n^2$ ;; $\log n$ ;; 2
+A polynomial's growth is set by ;; its highest exponent ;; its smallest term ;; its constants ;; 0
+## Lecture3 Data Structures - Lists
+### Part 1 · Linked lists
+Inserting at the front of a singly linked list costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 0
+Why can a DLL delete a known node in $O(1)$? ;; It has a tail pointer ;; It stores a prev pointer ;; It is contiguous ;; 1
+Without a tail pointer, inserting at the back of an SLL costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 1
+In insert-at-front, which step must come first? ;; head = newNode ;; newNode.next = head ;; free head ;; 1
+Each DLL node has ;; one pointer ;; no pointers ;; two pointers ;; 2
+The last node of an SLL has next equal to ;; NULL ;; head ;; tail ;; 0
+Deleting the back of an SLL needs ;; a prev pointer ;; nothing special ;; the predecessor of the tail ;; 2
+Tracking a tail pointer enables ;; $O(1)$ insertion at the back ;; backward traversal ;; random access ;; 0
+Deleting at the front of an SLL costs ;; $O(n)$ ;; $O(1)$ ;; $O(\log n)$ ;; 1
+Deleting the only node of a list sets ;; nothing ;; only head to tail ;; head and tail to NULL ;; 2
+### Part 2 · Dynamic arrays
+Doubling capacity makes append ;; $O(n)$ always ;; amortized $O(1)$ ;; $O(\log n)$ ;; 1
+Inserting in the middle of a dynamic array costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 1
+Array access by index costs ;; $O(n)$ ;; $O(1)$ ;; $O(\log n)$ ;; 1
+Search in a sorted dynamic array costs ;; $O(\log n)$ ;; $O(n)$ ;; $O(1)$ ;; 0
+$n=1000$ four-byte ints with 64-bit pointers: an SLL uses ;; 4 KB ;; 20 KB ;; 12 KB ;; 2
+Arrays beat linked lists at ;; middle insertion at a known node ;; random indexing ;; dynamic growth ;; 1
+Arrays have good cache performance because of ;; spatial locality ;; pointers ;; tombstones ;; 0
+Inserting at the front of an array costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 1
+The address of element $i$ in an array is ;; base + i times element size ;; base + i ;; base minus i ;; 0
+Resizing a fixed array requires ;; nothing ;; copying into a new block ;; a tail pointer ;; 1
+### Part 3 · Variations
+A circular linked list's tail points to ;; NULL ;; the head ;; the middle ;; 1
+Unrolled linked list nodes store ;; one element ;; a small block of elements ;; only pointers ;; 1
+Circular lists suit ;; binary search ;; hashing ;; round-robin scheduling ;; 2
+Block traversal of an unrolled list costs ;; $O(n/B)$ ;; $O(n^2)$ ;; $O(\log n)$ ;; 0
+DLLs are used in ;; sorting only ;; undo/redo and LRU caches ;; hashing only ;; 1
+Indexed allocation uses ;; one contiguous block ;; only linked nodes ;; an index block of pointers ;; 2
+When an unrolled node is full it ;; splits ;; is deleted ;; becomes the tail ;; 0
+Compared with an SLL, a DLL costs ;; no extra memory ;; slower head insertion ;; one more pointer per node ;; 2
+Circular list traversal ends when ;; NULL is reached ;; you return to the start node ;; the list is sorted ;; 1
+Inserting at the head of a circular list also updates ;; the tail's next ;; nothing ;; only the size ;; 0
+## Lecture4 Stacks and Queues
+### Part 1 · Stacks
+Pop on an empty stack is called ;; overflow ;; underflow ;; wraparound ;; 1
+Total copy work for $n$ pushes with doubling is ;; $2n-1$ ;; $n^2$ ;; $n\log n$ ;; 0
+An empty array stack has ;; $top=N-1$ ;; $top=-1$ ;; $top=1$ ;; 1
+Push on a full static stack causes ;; underflow ;; a reset of top ;; overflow ;; 2
+Top() or Peek() ;; reads the top without removing it ;; removes the top ;; clears the stack ;; 0
+A linked stack keeps top at the ;; tail ;; head ;; middle ;; 1
+Two stacks sharing one array start at ;; both at index 0 ;; the two ends of the array ;; the middle ;; 1
+A stack is ;; FIFO ;; LIFO ;; sorted ;; 1
+Stack push costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 0
+A linked stack overflows ;; at a fixed capacity ;; only when memory runs out ;; when top = -1 ;; 1
+### Part 2 · Queues
+In a circular queue, the next rear index is ;; $(rear+1)\bmod N$ ;; $rear-1$ ;; $rear+N$ ;; 0
+Evaluate the RPN expression 5 3 + 2 * 4 - ;; 8 ;; 16 ;; 12 ;; 2
+Enqueue happens at the ;; rear ;; front ;; middle ;; 0
+The crawling array problem causes ;; underflow ;; hash collisions ;; false overflow ;; 2
+Shifting all elements on every dequeue costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 1
+Full and empty circular queues can be told apart with ;; the last value ;; a count or a reserved gap slot ;; always rear = front ;; 1
+A linked queue dequeues at the ;; head ;; tail ;; middle ;; 0
+A queue is ;; LIFO ;; FIFO ;; random access ;; 1
+The ring buffer's next index is ;; $(i+1)\bmod N$ ;; $i-1$ ;; $i+N$ ;; 0
+Unrolling a wrapped array copies ;; $old[i]$ only ;; in reverse ;; $old[(front+i)\bmod N]$ ;; 2
+### Part 3 · Applications
+Why not shift elements left on every dequeue? ;; It costs $O(n)$ ;; It is unstable ;; It overflows ;; 0
+Two stacks share one array and overflow when ;; $top_1+1=top_2$ ;; $top_1=0$ ;; $top_2=n$ ;; 0
+An RPN operator pops ;; the left operand first ;; both operands at random ;; the right operand first ;; 2
+Is ( [ ) ] balanced? ;; Yes ;; No, the types mismatch ;; Only with extra brackets ;; 1
+Round robin re-enqueues an unfinished process at the ;; rear ;; front ;; middle ;; 0
+A deque acts as a stack using ;; insertRear and insertFront ;; deleteFront only ;; insertFront and deleteFront ;; 2
+A binary heap priority queue has enqueue cost ;; $O(1)$ ;; $O(\log n)$ ;; $O(n^2)$ ;; 1
+The RPN expression 5 3 + 2 * gives ;; 16 ;; 13 ;; 10 ;; 0
+A parenthesis check succeeds only if the stack ends ;; full ;; empty ;; at size one ;; 1
+A priority queue removes the element with the best ;; priority ;; arrival time only ;; position ;; 0
+## Lecture5 Recurrences & Divide and Conquer
+### Part 1 · Foundations
+In $T(n)=aT(n/b)+f(n)$, $f(n)$ is ;; the number of subproblems ;; the divide and combine work ;; the base case ;; 1
+Recursive binary search gives ;; $T(n)=2T(n/2)+n$ ;; $T(n)=T(n/2)+\Theta(1)$ ;; $T(n)=T(n-1)+1$ ;; 1
+A base case is needed to ;; stop the recursion ;; speed up the code ;; sort the input ;; 0
+Recursion tree level $k$ has ;; $k^a$ nodes ;; $b^k$ nodes ;; $a^k$ nodes ;; 2
+The number of leaves is ;; $n^{\log_a b}$ ;; $n^{\log_b a}$ ;; $\log n$ ;; 1
+The tree height is about ;; $n$ ;; $\sqrt n$ ;; $\log_b n$ ;; 2
+Divide and conquer consists of ;; divide, conquer, combine ;; guess, prove ;; push, pop ;; 0
+In $T(n)=aT(n/b)+f(n)$, $b$ is ;; the shrink factor ;; the number of calls ;; the base case ;; 0
+Expansion stops when ;; $n=0$ ;; $n/b^k=1$ ;; $k=n$ ;; 1
+In the recurrence, $a$ is ;; the local work ;; the base cost ;; the number of subproblems ;; 2
+### Part 2 · Master theorem
+$T(n)=2T(n/2)+n^2$ solves to ;; $\Theta(n^2)$ ;; $\Theta(n\log n)$ ;; $\Theta(n)$ ;; 0
+Karatsuba, $T(n)=3T(n/2)+\Theta(n)$, gives ;; $\Theta(n^2)$ ;; $\Theta(n\log n)$ ;; $\Theta(n^{\log_2 3})$ ;; 2
+$T(n)=T(n/3)+1$ falls in ;; Case 1 ;; Case 2 ;; Case 3 ;; 1
+$T(n)=8T(n/2)+n^2$ gives ;; $\Theta(n^3)$ ;; $\Theta(n^2)$ ;; $\Theta(n^2\log n)$ ;; 0
+$T(n)=2T(n/2)+n\log n$ ;; is Case 2 ;; falls in a gap ;; is Case 3 ;; 1
+Case 3 also requires ;; sorted input ;; $a=1$ ;; the regularity condition ;; 2
+$T(n)=2T(n-1)+1$ ;; the Master Theorem applies ;; the Master Theorem does not apply ;; is Case 2 ;; 1
+Karatsuba's exponent is ;; $\log_2 3$ ;; $\log_3 2$ ;; 2 ;; 0
+$T(n)=2T(n/2)+n$ solves to ;; $\Theta(n)$ ;; $\Theta(n\log n)$ ;; $\Theta(n^2)$ ;; 1
+Case 1 applies when $f(n)$ is ;; polynomially larger than $n^{\log_b a}$ ;; equal to $n^{\log_b a}$ ;; polynomially smaller than $n^{\log_b a}$ ;; 2
+### Part 3 · Solving methods
+Expanding $T(n)=2T(n/2)+n$ reaches the base case at depth ;; $k=n$ ;; $k=\log_2 n$ ;; $k=\sqrt n$ ;; 1
+$T(n)=T(n/3)+1$ solves to ;; $\Theta(\log n)$ ;; $\Theta(n)$ ;; $\Theta(1)$ ;; 0
+Substitution starts with ;; expansion ;; a guess ;; a tree ;; 1
+$T(n)=T(n/2)+n$ by recursion tree is ;; $\Theta(n)$ ;; $\Theta(n\log n)$ ;; $\Theta(\log n)$ ;; 0
+Each expansion layer of MergeSort adds ;; $1$ ;; $n^2$ ;; $n$ ;; 2
+Induction for $T(n)\le cn\log_2 n$ closes when ;; $c\ge1$ ;; $c=0$ ;; $c\lt0$ ;; 0
+Quicksort's worst-case recurrence is ;; $2T(n/2)+n$ ;; $T(n/2)+1$ ;; $T(n-1)+\Theta(n)$ ;; 2
+A recursion tree's total is the sum of ;; level costs ;; only the leaves ;; only the root ;; 0
+The strength of expansion is ;; rigorous proof every time ;; concrete pattern finding ;; no algebra needed ;; 1
+Substitution is used to ;; draw trees ;; choose pivots ;; prove bounds rigorously ;; 2
+## Lecture6 Search Algorithms
+### Part 1 · Linear and binary
+Binary search requires ;; hashing ;; sorted random-access data ;; a linked list ;; 1
+Worst-case comparisons of binary search ;; $\lfloor\log_2 n\rfloor+1$ ;; $n$ ;; $\sqrt n$ ;; 0
+Average successful comparisons in linear search ;; $n$ ;; $(n+1)/2$ ;; $\log n$ ;; 1
+Recursive binary search uses stack space ;; $O(\log n)$ ;; $O(n)$ ;; $O(1)$ ;; 0
+lower_bound(k) returns ;; the last index ;; the index of the maximum ;; the first index with $A[i]\ge k$ ;; 2
+count(k) equals ;; lower_bound minus upper_bound ;; upper_bound minus lower_bound ;; n over 2 ;; 1
+Binary search on a linked list is ;; fast ;; optimal ;; not helpful, since reaching the middle is $\Theta(n)$ ;; 2
+Linear search worst case takes ;; 1 comparison ;; $n$ comparisons ;; $\log n$ comparisons ;; 1
+The binary search invariant says $k$, if present, lies in ;; $A[lo..hi]$ ;; $A[0..mid]$ only ;; $A[hi..n]$ ;; 0
+For $n=1{,}000{,}000$ binary search needs about ;; 1000 ;; 500000 ;; 20 ;; 2
+### Part 2 · Jump, hashing and trees
+A balanced BST gives search time ;; $\Theta(n)$ ;; $\Theta(\log n)$ ;; $\Theta(1)$ ;; 1
+Jump search with block size $\sqrt n$ costs ;; $\Theta(\sqrt n)$ ;; $\Theta(\log n)$ ;; $\Theta(n)$ ;; 0
+An unbalanced BST has search cost ;; $\Theta(\log n)$ ;; $\Theta(n)$ ;; $\Theta(1)$ ;; 1
+Hash tables ;; keep keys sorted ;; do not keep keys sorted ;; sort automatically ;; 1
+Expected chaining search cost is ;; $\Theta(n)$ ;; $\Theta(\log n)$ ;; $\Theta(1+\alpha)$ ;; 2
+Direct addressing works only for ;; small key universes ;; strings ;; sorted keys ;; 0
+The best jump size is about ;; $n/2$ ;; $\sqrt n$ ;; $\log n$ ;; 1
+Chaining stores colliding keys ;; in a chain at the slot ;; in the next slot ;; nowhere ;; 0
+BST search follows ;; every node ;; one root-to-leaf path ;; only the leaves ;; 1
+Self-balancing trees keep the height ;; $\Theta(n)$ ;; $\Theta(\log n)$ ;; $\Theta(1)$ ;; 1
+### Part 3 · Choosing a search
+Midpoint overflow is avoided with ;; $(lo+hi)/2$ ;; $lo+\lfloor(hi-lo)/2\rfloor$ ;; $hi-lo$ ;; 1
+Best structure for exact-match lookups when order is not needed ;; Hash table ;; Sorted array ;; Linear scan ;; 0
+For unsorted data queried rarely, use ;; a BST ;; linear search ;; binary search ;; 1
+Many queries and few updates on sorted data suit ;; binary search ;; linear search ;; chaining ;; 0
+Search plus ordered traversal plus updates suits ;; a hash table ;; a linear scan ;; a balanced tree ;; 2
+Which is a binary search pitfall? ;; mixing $[lo,hi]$ and half-open interval rules ;; using sorted data ;; using integers ;; 0
+Sorting unsorted data before searching costs ;; $\Theta(1)$ ;; $\Theta(n\log n)$ ;; $\Theta(\log n)$ ;; 1
+Hash tables are best for ;; ordered range queries ;; exact-match lookups ;; sorting ;; 1
+Frequent insertions hurt ;; sorted arrays ;; hash tables ;; neither ;; 0
+More structure means ;; slower search ;; no cost ;; faster search but build and maintenance cost ;; 2
+## Lecture7 Sorting Algorithms
+### Part 1 · Quadratic sorts
+Which sort is not stable? ;; Insertion sort ;; Bubble sort ;; Selection sort ;; 2
+Insertion sort is $\Theta(n+\text{inversions})$, so nearly sorted input is ;; quadratic ;; almost linear ;; logarithmic ;; 1
+Bubble sort with the early-exit flag has best case ;; $O(n)$ ;; $O(n^2)$ ;; $O(\log n)$ ;; 0
+Selection sort makes at most ;; $n^2$ swaps ;; $\log n$ swaps ;; $n-1$ swaps ;; 2
+An inversion is a pair with ;; $i\gt j$ and $A[i]\lt A[j]$ ;; $i\lt j$ and $A[i]\gt A[j]$ ;; equal keys ;; 1
+Which sort is adaptive by nature? ;; Selection sort ;; Quicksort ;; Insertion sort ;; 2
+Insertion sort stays stable by shifting while ;; $A[j]\gt key$ ;; $A[j]\ge key$ ;; $A[j]=key$ ;; 0
+After pass $p$, bubble sort has placed ;; the $p$ smallest at the front ;; the $p$ largest at the end ;; nothing yet ;; 1
+Selection sort is ;; stable ;; not stable ;; adaptive ;; 1
+Quadratic sorts are acceptable for ;; very small arrays ;; huge arrays ;; external data ;; 0
+### Part 2 · Merge and quick
+The merge sort recurrence solves to ;; $\Theta(n\log n)$ ;; $\Theta(n^2)$ ;; $\Theta(n)$ ;; 0
+Quicksort's worst case comes from ;; balanced partitions ;; highly unbalanced partitions ;; random pivots ;; 1
+Merge sort uses extra space of ;; $O(1)$ ;; $\Theta(n)$ ;; $O(\log n)$ ;; 1
+Copying from the left half first on ties keeps merge sort ;; in-place ;; faster ;; stable ;; 2
+Median-of-three picks a pivot from ;; first, middle and last ;; the maximum ;; a random spot ;; 0
+Introsort falls back to ;; bubble sort ;; heapsort ;; counting sort ;; 1
+The Lomuto pivot is ;; $A[low]$ ;; a random element ;; $A[high]$ ;; 2
+Merge sort's best, average and worst cases are ;; $O(n)$ best ;; $O(n^2)$ worst ;; all $\Theta(n\log n)$ ;; 2
+Quicksort's average case is ;; $O(n^2)$ ;; $O(n\log n)$ ;; $O(n)$ ;; 1
+Recursing on the smaller side first ;; controls stack depth ;; makes it stable ;; removes the pivot ;; 0
+### Part 3 · Choosing a sort
+Which sort is $\Theta(n\log n)$ in best, average and worst cases? ;; Quicksort ;; Merge sort ;; Bubble sort ;; 1
+Lomuto partition uses as pivot ;; the first element ;; the last element $A[high]$ ;; a random median ;; 1
+Stability plus guaranteed $O(n\log n)$ suggests ;; quicksort ;; merge sort ;; selection sort ;; 1
+When writes are expensive and input is small ;; selection sort ;; merge sort ;; quicksort ;; 0
+Nearly sorted input favors ;; selection sort ;; heapsort ;; insertion sort ;; 2
+Quicksort is fast on arrays thanks to ;; stability ;; cache locality and low constants ;; extra memory ;; 1
+Natural for linked lists and external sorting ;; merge sort ;; quicksort ;; bubble sort ;; 0
+Which property does selection sort have? ;; stable ;; in-place ;; adaptive ;; 1
+Hybrid sorts use insertion sort for ;; huge arrays ;; pivots ;; small subarrays ;; 2
+Big-O alone is not enough because ;; memory, stability and constants differ ;; all sorts are equal ;; stability is irrelevant ;; 0
+## Lecture8 Hash Tables
+### Part 1 · Hash functions
+Why are collisions unavoidable? ;; Bad hash functions ;; Pigeonhole: more keys than slots ;; Small load factor ;; 1
+With $m=7$, $h(42)=42\bmod 7$ is ;; 0 ;; 4 ;; 3 ;; 0
+A hash function must be ;; random on each call ;; slow ;; deterministic ;; 2
+Equal keys must have ;; different hash codes ;; equal hash codes ;; no hash codes ;; 1
+Polynomial string hashing preserves ;; only sums ;; character order ;; nothing ;; 1
+Direct addressing wastes memory when ;; $U\gg n$ ;; $U=n$ ;; $n=0$ ;; 0
+With $m=7$, $h(18)=18\bmod 7$ is ;; 0 ;; 3 ;; 4 ;; 2
+A good hash function ;; clusters keys ;; spreads keys uniformly ;; is random per call ;; 1
+Prime table sizes are common for ;; sorting ;; stacks ;; the division method ;; 2
+Collisions are unavoidable because of ;; the pigeonhole principle ;; slow CPUs ;; small keys ;; 0
+### Part 2 · Collision resolution
+The load factor is ;; $\alpha=n/m$ ;; $\alpha=m/n$ ;; $\alpha=n+m$ ;; 0
+Deleting from an open-addressing table needs ;; nothing special ;; tombstones ;; a bigger table ;; 1
+In chaining the load factor may ;; never exceed 1 ;; exceed 1 ;; must equal 0 ;; 1
+Primary clustering belongs to ;; linear probing ;; double hashing ;; chaining ;; 0
+The double hashing step size comes from ;; always 1 ;; a random number ;; $h_2(k)$ ;; 2
+Quadratic probing uses ;; $(h(k)+i)\bmod m$ ;; $(h(k)+i^2)\bmod m$ ;; $h(k)\cdot i$ ;; 1
+Inserting at the front of a chain costs ;; $O(1)$ ;; $O(n)$ ;; $O(\log n)$ ;; 0
+Open addressing requires $\alpha$ ;; below 1 ;; above 1 ;; equal to 2 ;; 0
+Tombstones mark ;; full tables ;; deleted slots ;; hash seeds ;; 1
+Deleting from a chain ;; needs tombstones ;; unlinks the node ;; resizes the table ;; 1
+### Part 3 · Engineering
+Rehashing after a resize is required because ;; keys change ;; $h(k)$ depends on the table size ;; chains are long ;; 1
+Open addressing needs the load factor to be ;; above 1 ;; below 1 ;; exactly 1 ;; 1
+Universal hashing chooses $h$ ;; randomly from a family ;; once by hand ;; never ;; 0
+Cryptographic hashing is ;; used for table indexing ;; slower by design ;; the same as table hashing ;; 1
+A word-frequency counter does ;; sort all words ;; use a BST only ;; increment table[word] ;; 2
+A typical resize allocates ;; one extra slot ;; about double the capacity ;; half the capacity ;; 1
+Java HashMap needs consistent ;; hashCode and equals ;; toString ;; compareTo ;; 0
+A table should be resized when ;; never ;; every insert ;; $\alpha$ crosses a threshold ;; 2
+Expected $O(1)$ relies on ;; good distribution and moderate $\alpha$ ;; sorted keys ;; no collisions ever ;; 0
+Hash tables keep ;; sorted order ;; nothing about key order ;; insertion order always ;; 1
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const md=t=>t.replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>');
+const typeset=e=>{try{MathJax.startup.promise.then(()=>MathJax.typesetPromise([e]))}catch(_){}};
+const lines=id=>$('#'+id).textContent.split('\n').map(x=>x.trim()).filter(Boolean);
+const S=[];lines('sd').forEach(l=>{if(l.startsWith('## '))S.push({t:l.slice(3),s:[]});else if(l.startsWith('# '))S.at(-1).s.push({h:l.slice(2),b:[]});else if(l[0]=='-')S.at(-1).s.at(-1).b.push(l.slice(2))});
+const Q=[];lines('qd').forEach(l=>{if(l.startsWith('### '))Q.at(-1).p.push({n:l.slice(4),q:[]});else if(l.startsWith('## '))Q.push({t:l.slice(3),p:[]});else{const f=l.split(' ;; ');Q.at(-1).p.at(-1).q.push({q:f[0],o:f.slice(1,-1),a:+f.at(-1)})}});
+const ORD=[0,1,3,4,2,5,7,6],NAMES=['Lecture1 Introduction to Algorithms and Data Structures','Lecture2 Algorithm Analysis','Lecture3 Data Structures - Lists','Lecture4 Stacks and Queues','Lecture5 Recurrences & Divide and Conquer','Lecture6 Search Algorithms','Lecture7 Sorting Algorithms','Lecture8 Hash Tables'];
+[S,Q].forEach(A=>{const o=A.slice();ORD.forEach((k,i)=>{A[i]=o[k];A[i].t=NAMES[i]})});
+const SRC=[['algorithms_data_structures_extracted_notes.txt','Algorithm properties, correctness, efficiency, linear and hierarchical structures, real-world impact'],
+['asymptotic_analysis_code_complexity_summary.txt','Big-O, Omega, Theta, limits, growth hierarchy, complexity of loops and code'],
+['lists_and_data_structures_complete_notes.txt','List ADT, singly and doubly linked lists, dynamic arrays, space usage'],
+['lecture_4_stacks_and_queues_complete_notes.txt','Stacks, queues, circular buffers, RPN, deques, priority queues'],
+['recurrences_and_master_theorem_complete_notes.txt','Expansion, recursion trees, substitution, the Master Theorem'],
+['search_algorithms_hashing_and_search_trees_notes.txt','Linear, binary and jump search, hash tables, BSTs'],
+['sorting_algorithms_study_notes.txt','Bubble, selection, insertion, merge sort, quicksort, comparison'],
+['dictionary_adt_hashing_and_collision_resolution_notes.txt','Dictionary ADT, hash functions, chaining, open addressing']];
+$('#sg').innerHTML=S.map((l,i)=>`<div class="card"><h3>${l.t}</h3><small>${l.t}.txt</small><p>${SRC[ORD[i]][1]}</p><a href="#slides" data-s="${i}">Slides</a><a href="#quiz" data-q="${i}">Quiz</a></div>`).join('');
+/* routing */
+const pages=['sources','slides','visuals','quiz'];
+const route=()=>{const h=location.hash.slice(1),p=pages.includes(h)?h:'sources';pages.forEach(x=>{$('#'+x).hidden=x!=p;$('nav [href="#'+x+'"]').classList.toggle('on',x==p)});clearInterval(T)};
+addEventListener('hashchange',route);
+/* slides */
+let li=0,si=0;
+$('#sl').innerHTML=S.map((l,i)=>`<option value="${i}">${l.t}</option>`).join('');
+function drawS(){const l=S[li],s=l.s[si];$('#slide').innerHTML=`<h2>${md(s.h)}</h2><ul>${s.b.map(b=>`<li>${md(b)}</li>`).join('')}</ul>`;$('#sc').textContent=`Slide ${si+1} of ${l.s.length}`;$('#sl').value=li;typeset($('#slide'))}
+const nx=()=>{if(si<S[li].s.length-1)si++;else if(li<S.length-1){li++;si=0}drawS()};
+const pv=()=>{if(si>0)si--;else if(li>0){li--;si=S[li].s.length-1}drawS()};
+$('#sn').onclick=nx;$('#sp').onclick=pv;$('#sl').onchange=e=>{li=+e.target.value;si=0;drawS()};
+addEventListener('keydown',e=>{if(location.hash=='#slides'){if(e.key=='ArrowRight')nx();if(e.key=='ArrowLeft')pv()}});
+/* quiz */
+let ql=0,qp=0;
+$('#ql').innerHTML=Q.map((l,i)=>`<option value="${i}">${l.t}</option>`).join('');
+function drawQ(){const l=Q[ql],p=l.p[qp];$('#ql').value=ql;$('#qz').innerHTML=`<div class="tabs">${l.p.map((x,i)=>`<button class="${i==qp?'on':''}" data-p="${i}">${x.n}</button>`).join('')}</div>`+p.q.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div>`).join('')+'<p id="score">Answer all questions to see your score.</p>';typeset($('#qz'))}
+$('#ql').onchange=e=>{ql=+e.target.value;qp=0;drawQ()};
+$('#qz').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.p!==undefined){qp=+t.dataset.p;return drawQ()}
+const box=t.closest('.q');if(!box||box.classList.contains('done'))return;box.classList.add('done');
+const q=Q[ql].p[qp].q[+t.dataset.i],o=[...box.querySelectorAll('.opt')];o[q.a].classList.add('ok');if(+t.dataset.j!=q.a)t.classList.add('bad');else t.dataset.r=1;
+const d=$$('#qz .q.done'),n=$$('#qz .q').length,r=$$('#qz .opt[data-r]').length;
+$('#score').textContent=d.length<n?`${d.length} of ${n} answered, ${r} correct`:`Score: ${r} / ${n}`};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-s],a[data-q]');if(!a)return;if(a.dataset.s!==undefined){li=+a.dataset.s;si=0;drawS()}else{ql=+a.dataset.q;qp=0;drawQ()}});
+/* visuals */
+let T;const PC=['#ffd1e8','#e3d4ff','#ffc2c9','#cfe4ff','#ffd9b8','#f0d0ff'];const bx=(v,c='')=>`<span class='bx ${c}' style='background:${PC[(Math.abs(parseInt(v))||String(v).charCodeAt(0)||0)%6]}'>${v}</span>`;
+function ui(e,btns,draw,noin){e.innerHTML=`<div class="bar2">${noin?'':'<input type="number" min="0" value="42" aria-label="Value">'}${btns.map(b=>`<button>${b[0]}</button>`).join('')}</div><div class="stage"></div><p class="msg"></p>`;
+const st=e.querySelector('.stage'),m=e.querySelector('.msg'),inp=e.querySelector('input'),d=()=>st.innerHTML=draw();d();
+e.querySelectorAll('button').forEach((b,i)=>{const t=b.textContent;b.className=/reset|shuffle|balanced|sorted/i.test(t)?'b-rs':/insert(?!ion)|push|enqueue|append/i.test(t)?'b-add':/delete|pop|dequeue|clear/i.test(t)?'b-del':'b-act';b.onclick=()=>{const v=inp?+inp.value:0;m.textContent=btns[i][1](v)||'';d()}});return d}
+const V={};
+V['Stack']=e=>{const a=[10,20,30];ui(e,[['Push',v=>(a.push(v),`Push(${v}): top = ${a.length-1}`)],['Pop',()=>a.length?`Pop() returns ${a.pop()}`:'Underflow: the stack is empty'],],()=>a.length?a.map((v,i)=>`<div>${bx(v,i==a.length-1?'hi':'')}${i==a.length-1?'<span class="lab">top</span>':''}</div>`).reverse().join(''):'<i>empty, top = -1</i>')};
+V['Queue (circular)']=e=>{const N=6,a=Array(N).fill('');let f=0,c=0;ui(e,[['Enqueue',v=>{if(c==N)return'Overflow: queue is full (count = 6)';a[(f+c)%N]=v;c++;return`Enqueue(${v}) at index ${(f+c-1)%N}`}],['Dequeue',()=>{if(!c)return'Underflow: queue is empty';const v=a[f];a[f]='';f=(f+1)%N;c--;return`Dequeue() returns ${v}; front = (front + 1) mod ${N} = ${f}`}]],
+()=>a.map((v,i)=>`<span style="display:inline-block;text-align:center">${bx(v===''?'&nbsp;':v,c&&i==f?'hi':'')}<br><small>${i}${c&&i==f?' F':''}${c&&i==(f+c-1)%N?' R':''}</small></span>`).join('')+`<p>count = ${c}; F = front, R = rear; indices wrap around with mod ${N}</p>`)};
+V['Linked list']=e=>{const a=[7,14,21];const dr=()=>`<div class="row"><span class="lab">head</span>→ ${a.map(v=>bx(v)+'→').join(' ')} <span class="lab">NULL</span></div><p>size = ${a.length}</p>`;
+ui(e,[['Insert front',v=>(a.unshift(v),'O(1): new.next = head, then head = new')],['Insert back',v=>(a.push(v),'O(1) with a tail pointer')],['Delete front',()=>a.length?(a.shift(),'O(1): head = head.next'):'List is empty'],['Delete back',()=>a.length?(a.pop(),`O(n): traverse ${a.length+1} nodes to find the predecessor`):'List is empty']],dr)};
+V['Binary search']=e=>{const a=[3,8,12,17,23,29,34,41,47,52,58,63,71,80,92];let lo,hi,mid,t,done;const init=v=>{t=v;lo=0;hi=14;mid=-1;done=0;return`Searching for ${t}`};
+ui(e,[['Reset',init],['Step',()=>{if(t===undefined)return init(+e.querySelector('input').value);if(done)return'Finished: press Reset';if(lo>hi){done=1;return'lo > hi: NOT_FOUND'}mid=lo+((hi-lo)>>1);const s=`mid = ${mid}, A[mid] = ${a[mid]}`;if(a[mid]==t){done=1;return s+`: found ${t}`}if(a[mid]<t){lo=mid+1;return s+' is too small: lo = mid + 1'}hi=mid-1;return s+' is too big: hi = mid - 1'}]],
+()=>`<div class="row">${a.map((v,i)=>bx(v,i==mid?'hi':(t!==undefined&&(i<lo||i>hi)?'dim':''))).join('')}</div><p>Active range: ${t===undefined||lo>hi?'none':`[${lo}, ${hi}]`}. Pick a target, then press Step (try 52, 23 or 10).</p>`)};
+V['Hash table']=e=>{const m=7;let c,p;const rs=()=>{c=Array.from({length:m},()=>[]);p=Array(m).fill(null)};rs();
+ui(e,[['Insert key',v=>{if(isNaN(v))return'Enter a number';if(p.every(x=>x!==null))return'Open-addressing table is full (alpha = 1)';const h=v%m;c[h].push(v);let i=h;while(p[i]!==null)i=(i+1)%m;p[i]=v;return`h(${v}) = ${v} mod ${m} = ${h}; linear probing used slot ${i}`}],['Clear',()=>(rs(),'Cleared')]],
+()=>{const n=p.filter(x=>x!==null).length;return`<b>Separate chaining</b>`+c.map((ch,i)=>`<div class="row"><span class="lab">${i}</span>${ch.map(v=>bx(v)).join('→')}</div>`).join('')+`<b>Linear probing</b><div class="row">${p.map((v,i)=>`<span style="display:inline-block;text-align:center">${bx(v===null?'&nbsp;':v,v!==null&&v%m!=i?'hi':'')}<br><small>${i}</small></span>`).join('')}</div><p>m = ${m}, n = ${n}, load factor = ${(n/m).toFixed(2)}. Highlighted slots were pushed away from their home slot.</p>`})};
+V['Sorting']=e=>{let a,g,h=[],alg='bubble',done=0;const G={
+merge:function*(a){const ms=function*(l,r){if(l>=r)return;const m=(l+r)>>1;yield*ms(l,m);yield*ms(m+1,r);const L=a.slice(l,m+1),R=a.slice(m+1,r+1);let i=0,j=0,k=l;while(i<L.length&&j<R.length){yield[l+i,m+1+j];a[k++]=L[i]<=R[j]?L[i++]:R[j++]}while(i<L.length)a[k++]=L[i++];while(j<R.length)a[k++]=R[j++];yield[l,r]};yield*ms(0,a.length-1)},
+quick:function*(a){const qs=function*(lo,hi){if(lo>=hi)return;const p=a[hi];let i=lo-1;for(let j=lo;j<hi;j++){yield[j,hi];if(a[j]<=p){i++;[a[i],a[j]]=[a[j],a[i]]}};[a[i+1],a[hi]]=[a[hi],a[i+1]];const q=i+1;yield*qs(lo,q-1);yield*qs(q+1,hi)};yield*qs(0,a.length-1)},
+bubble:function*(a){for(let p=1;p<a.length;p++)for(let i=0;i<a.length-p;i++){yield[i,i+1];if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]]}}},
+selection:function*(a){for(let i=0;i<a.length-1;i++){let m=i;for(let j=i+1;j<a.length;j++){yield[j,m];if(a[j]<a[m])m=j}[a[i],a[m]]=[a[m],a[i]]}},
+insertion:function*(a){for(let i=1;i<a.length;i++)for(let j=i;j>0;j--){yield[j-1,j];if(a[j-1]>a[j]){[a[j-1],a[j]]=[a[j],a[j-1]]}else break}}};
+const rs=n=>{if(n)alg=n;a=Array.from({length:12},()=>1+Math.floor(Math.random()*40));g=G[alg](a);h=[];done=0;clearInterval(T);return`${alg} sort ready`};rs();
+const st=()=>{if(done)return'Sorted';const r=g.next();if(r.done){done=1;h=[];clearInterval(T);return'Sorted'}h=r.value;return`Comparing positions ${h[0]} and ${h[1]}`};
+let d;d=ui(e,[['Bubble',()=>rs('bubble')],['Selection',()=>rs('selection')],['Insertion',()=>rs('insertion')],['Merge',()=>rs('merge')],['Quick',()=>rs('quick')],['Step',st],['Auto-run',()=>{clearInterval(T);T=setInterval(()=>{st();d()},250)}],['Shuffle',()=>rs()]],
+()=>`<div class="bars">${a.map((v,i)=>`<div class="${h.includes(i)?'c':''}" style="height:${v*4}px">${v}</div>`).join('')}</div>`,1)};
+V['Doubly linked list']=e=>{const a=[7,14,21];ui(e,[['Insert front',v=>(a.unshift(v),'new.next = head; head.prev = new; head = new')],['Insert back',v=>(a.push(v),'tail.next = new; new.prev = tail; tail = new')],['Insert 0 before value',v=>{const i=a.indexOf(v);if(i<0)return`${v} not found (finding a node is O(n))`;a.splice(i,0,0);return'O(1) once x is known: new.prev = x.prev; new.next = x; x.prev.next = new; x.prev = new'}],['Delete value',v=>{const i=a.indexOf(v);if(i<0)return`${v} not found`;a.splice(i,1);return'O(1) unlink: x.prev.next = x.next; x.next.prev = x.prev; free x'}],['Delete back',()=>a.length?(a.pop(),'O(1): tail = tail.prev; tail.next = NULL (no traversal)'):'List is empty']],()=>`<div class='row'><span class='lab'>head</span>NULL ⇄ ${a.map(v=>bx(v)).join(' ⇄ ')} ⇄ NULL<span class='lab'>tail</span></div><p>size = ${a.length}. Try 14 with Insert 0 before value, or Delete value.</p>`)};
+V['Stack applications']=e=>{let mode='par',i,st,end,t;const D={par:'{[(])}',rpn:'5 3 + 2 * 4 -'};e.innerHTML=`<div class='bar2'><button>Parentheses</button><button>RPN</button><input type='text' style='width:14rem' aria-label='Input'><button>Reset</button><button>Step</button></div><div class='stage'></div><p class='msg'></p>`;const bs=e.querySelectorAll('button'),inp=e.querySelector('input'),sg=e.querySelector('.stage'),m=e.querySelector('.msg');const tk=()=>mode=='par'?[...inp.value.replace(/\s/g,'')]:inp.value.trim().split(/\s+/);const dr=()=>{sg.innerHTML=`<div class='row'>${t.map((x,j)=>bx(x,j==i-1?'hi':j<i-1?'dim':'')).join('')}</div><p>Stack (top on the right):</p><div class='row'>${st.map(x=>bx(x)).join('')||'<i>empty</i>'}</div>`};const rs=n=>{if(n){mode=n;inp.value=D[n]}t=tk();i=0;st=[];end='';m.textContent=mode=='par'?'Push openers; each closer must match the popped top. Try {[()]} or ( ) ].':'Operands are pushed; an operator pops the right operand, then the left.';dr()};
+const step=()=>{if(end){m.textContent=end;return}if(i>=t.length){end=mode=='par'?(st.length?'Unclosed opener: stack not empty, NOT balanced':'Stack is empty at the end: balanced!'):`Result = ${st[st.length-1]}`;m.textContent=end;return}const x=t[i++];if(mode=='par'){const o='([{',c=')]}';if(o.includes(x)){st.push(x);m.textContent=`${x} is an opener: push`}else{if(!st.length)end='Premature closing: pop on an empty stack, NOT balanced';else{const p=st.pop();if(o.indexOf(p)!=c.indexOf(x))end=`Mismatch: popped ${p} for ${x}, NOT balanced`;else m.textContent=`${x} matches ${p}: pop`}if(end)m.textContent=end}}else if(/^-?\d+(\.\d+)?$/.test(x)){st.push(+x);m.textContent=`${x} is an operand: push`}else if(st.length<2){end='Not enough operands';m.textContent=end}else{const b=st.pop(),a=st.pop(),r={'+':a+b,'-':a-b,'*':a*b,'/':a/b}[x];st.push(r);m.textContent=`${x}: pop ${b}, pop ${a}, push ${a} ${x} ${b} = ${r}`}dr()};
+bs[0].onclick=()=>rs('par');bs[1].onclick=()=>rs('rpn');bs[2].onclick=()=>rs();bs[3].onclick=step;inp.onchange=()=>rs();rs('par')};
+V['Binary search tree']=e=>{let root=null,path=[];const ins=v=>{const n={v};if(!root){root=n;return}let c=root;for(;;){if(v==c.v)return;const k=v<c.v?'l':'r';if(!c[k]){c[k]=n;return}c=c[k]}};[50,30,70,20,40,60,80].forEach(ins);const h=n=>n?1+Math.max(h(n.l),h(n.r)):0;
+ui(e,[['Insert',v=>{ins(v);path=[];return`Inserted ${v}: height = ${h(root)}`}],['Search',v=>{path=[];let c=root;while(c){path.push(c.v);if(c.v==v)return`Found ${v} after ${path.length} comparisons`;c=v<c.v?c.l:c.r}return`${v} not found after ${path.length} comparisons`}],['Sorted inserts 1 to 7',()=>{root=null;path=[];[1,2,3,4,5,6,7].forEach(ins);return'Unbalanced chain: height n, so search is Θ(n)'}],['Balanced 1 to 7',()=>{root=null;path=[];[4,2,6,1,3,5,7].forEach(ins);return'Balanced: height about log n, so search is Θ(log n)'}]],
+()=>{let k=0;const P=[],L=[];const go=(n,d)=>{if(!n)return;go(n.l,d+1);n.x=k++;n.y=d;P.push(n);go(n.r,d+1)};go(root,0);const walk=n=>{if(n.l){L.push([n,n.l]);walk(n.l)}if(n.r){L.push([n,n.r]);walk(n.r)}};if(root)walk(root);const W=Math.max(k,1)*44+20,H=(Math.max(...P.map(n=>n.y),0)+1)*56+20;return`<svg viewBox='0 0 ${W} ${H}' style='width:100%;min-width:${Math.min(W,600)}px;max-width:${W}px;height:auto'>${L.map(([a,b])=>`<line x1='${a.x*44+30}' y1='${a.y*56+30}' x2='${b.x*44+30}' y2='${b.y*56+30}' stroke='currentColor'/>`).join('')}${P.map(n=>`<circle cx='${n.x*44+30}' cy='${n.y*56+30}' r='18' fill='${path.includes(n.v)?'var(--hl)':'var(--paper)'}' stroke='currentColor' stroke-width='2'/><text x='${n.x*44+30}' y='${n.y*56+35}' text-anchor='middle' font-size='14' fill='currentColor'>${n.v}</text>`).join('')}</svg>`})};
+V['Master Theorem']=e=>{e.innerHTML=`<div class='bar2'>T(n) = a T(n/b) + n^k &nbsp; a <input type='number' value='2' min='1'> b <input type='number' value='2' min='2'> k <input type='number' value='1' step='0.5' min='0'></div><div class='stage'></div>`;const ins=e.querySelectorAll('input'),sg=e.querySelector('.stage');
+const dr=()=>{const [a,b,k]=[...ins].map(x=>+x.value);if(!(a>=1&&b>1&&k>=0)){sg.textContent='Need a >= 1, b > 1 and k >= 0';return}const p=Math.log(a)/Math.log(b),eq=Math.abs(p-k)<1e-9,n=Math.pow(b,4);let rows='';for(let i=0;i<=4;i++)rows+=`<tr><td>${i}</td><td>${Math.pow(a,i)}</td><td>${Math.round(Math.pow(a,i)*Math.pow(n/Math.pow(b,i),k)*100)/100}</td></tr>`;const P=+p.toFixed(3);const res=eq?`Case 2: balanced levels, T(n) = Θ(n^${P} log n)`:k<p?`Case 1: leaves dominate, T(n) = Θ(n^${P})`:`Case 3: root dominates (regularity: a/b^k = ${+(a/Math.pow(b,k)).toFixed(3)} < 1), T(n) = Θ(n^${k})`;
+sg.innerHTML=`<p>Critical exponent p = log_b a = ${P}. Compare k = ${k} with p.</p><p><mark>${res}</mark></p><table><tr><th>Level i</th><th>Nodes a^i</th><th>Work on level (n = b^4)</th></tr>${rows}</table><p>Level work that shrinks, stays flat or grows going down the tree gives Case 3, Case 2 or Case 1.</p>`};ins.forEach(x=>x.oninput=dr);dr()};
+V['Jump search']=e=>{const a=[2,5,9,13,17,22,26,31,36,42,47,53,60,68,77,90],n=16,m=4;let t,ph=0,en=m-1,s=0,cur=-1,cmp=0,done=0;const init=v=>{t=v;ph=0;en=m-1;s=0;cur=-1;cmp=0;done=0;return`Target ${t}, block size m = ${m} (the square root of ${n})`};
+ui(e,[['Reset',init],['Step',()=>{if(t===undefined)return init(+e.querySelector('input').value);if(done)return'Finished: press Reset';if(!ph){const c=Math.min(en,n-1);cur=c;cmp++;if(a[c]>=t){ph=1;s=Math.max(0,en-m+1);cur=s;return`A[${c}] = ${a[c]} reaches ${t}: scan the block from index ${s}`}if(c==n-1){done=1;return'Past the end: NOT_FOUND'}en+=m;return`A[${c}] = ${a[c]} is smaller: jump ahead by ${m}`}cmp++;if(a[cur]==t){done=1;return`Found ${t} at index ${cur} after ${cmp} comparisons`}if(a[cur]>t){done=1;return`${t} is not in the array (${cmp} comparisons)`}cur++;return`A[${cur-1}] is smaller: scan on`}]],
+()=>`<div class='row'>${a.map((v,i)=>bx(v,i==cur?'hi':ph&&i<cur?'dim':'')).join('')}</div><p>Comparisons so far: ${cmp}. Pick a target (try 47, then 10), press Reset, then Step.</p>`)};
+V['Probing methods']=e=>{const m=11;let T,rs=()=>{T=[0,1,2].map(()=>Array(m).fill(null))};rs();const H=[(v,i)=>(v%m+i)%m,(v,i)=>(v%m+i*i)%m,(v,i)=>(v%m+i*(7-v%7))%m],NM=['Linear probing','Quadratic probing','Double hashing'];
+ui(e,[['Insert key',v=>{if(isNaN(v))return'Enter a number';return H.map((f,x)=>{const seq=[];let ok=0;for(let i=0;i<m;i++){const s=f(v,i);seq.push(s);if(T[x][s]===null){T[x][s]=v;ok=1;break}}return`${NM[x]}: ${seq.join(', ')}${ok?'':' (no free slot found)'}`}).join(' | ')}],['Insert 11, 22, 33, 44',()=>{[11,22,33,44].forEach(v=>H.forEach((f,x)=>{for(let i=0;i<m;i++){const s=f(v,i);if(T[x][s]===null){T[x][s]=v;break}}}));return'All four keys share home slot 0: compare how each method spreads them'}],['Clear',()=>(rs(),'Cleared')]],
+()=>T.map((t,x)=>`<b>${NM[x]}</b><div class='row'>${t.map((v,i)=>`<span style='display:inline-block;text-align:center'>${bx(v===null?'&nbsp;':v)}<br><small>${i}</small></span>`).join('')}</div>`).join('')+`<p>m = ${m}, h(k) = k mod 11, h2(k) = 7 - (k mod 7). Linear probing keeps colliding keys adjacent (primary clustering).</p>`)};
+V['Dynamic array']=e=>{let a=[],cap=1,copies=0,pushes=0;ui(e,[['Append',v=>{pushes++;let m=`Append ${v}`;if(a.length==cap){copies+=a.length;cap*=2;m+=`: full, doubled capacity to ${cap} and copied ${a.length} elements`}a.push(v);return m}],['Insert at front',v=>{a.unshift(v);if(a.length>cap){copies+=a.length-1;cap*=2}return`Shifted ${a.length-1} elements right: O(n)`}],['Delete at end',()=>a.length?(a.pop(),'O(1): no shifting'):'Empty'],['Reset',()=>(a=[],cap=1,copies=0,pushes=0,'Reset')]],()=>`<div class='row'>${Array.from({length:cap},(_,i)=>bx(i<a.length?a[i]:'&nbsp;',i<a.length?'':'dim')).join('')}</div><p>size = ${a.length}, capacity = ${cap}, total copy work = ${copies}${pushes?`, copies per append = ${(copies/pushes).toFixed(2)} (stays below 2, so amortized O(1))`:''}</p>`)};
+V['Deque']=e=>{const a=[20,30];ui(e,[['insertFront',v=>(a.unshift(v),`insertFront(${v})`)],['insertRear',v=>(a.push(v),`insertRear(${v})`)],['deleteFront',()=>a.length?`deleteFront() returns ${a.shift()}`:'Underflow'],['deleteRear',()=>a.length?`deleteRear() returns ${a.pop()}`:'Underflow']],()=>`<div class='row'><span class='lab'>front</span>${a.map(v=>bx(v)).join('')||'<i>empty</i>'}<span class='lab'>rear</span></div><p>Stack = insertFront + deleteFront. Queue = insertRear + deleteFront.</p>`)};
+V['Round-robin queue']=e=>{let q,t;const rs=()=>{q=[['A',5],['B',3],['C',6]];t=0;return'Reset: time quantum = 2'};rs();ui(e,[['Step',()=>{if(!q.length)return`All processes finished at t = ${t}`;const[p,r]=q.shift(),u=Math.min(2,r);t+=u;if(r>u)q.push([p,r-u]);return`${p} runs ${u} units (t = ${t}); ${r>u?`needs ${r-u} more, re-enqueued at the rear`:'finished'}`}],['Reset',rs]],()=>`<div class='row'><span class='lab'>front</span>${q.map(([p,r])=>bx(`${p}:${r}`)).join('')||'<i>ready queue empty</i>'}<span class='lab'>rear</span></div><p>Ready queue shows process:remaining time. Time = ${t}.</p>`,1)};
+V['Priority queue (min-heap)']=e=>{const h=[];const sw=(i,j)=>{[h[i],h[j]]=[h[j],h[i]]};const up=()=>{let i=h.length-1,s=0;while(i>0&&h[(i-1)>>1]>h[i]){sw(i,(i-1)>>1);i=(i-1)>>1;s++}return s};[8,3,10,5,1,7].forEach(v=>{h.push(v);up()});
+ui(e,[['Enqueue',v=>{h.push(v);return`Inserted ${v}, sifted up ${up()} level(s): O(log n)`}],['Dequeue min',()=>{if(!h.length)return'Empty';const m=h[0],l=h.pop();let s=0;if(h.length){h[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1]<h[c])c++;if(h[i]<=h[c])break;sw(i,c);i=c;s++}}return`Dequeue returns ${m}, sifted down ${s} level(s): O(log n)`}]],
+()=>{const W=480,D=Math.ceil(Math.log2(h.length+1))||1,pos=i=>{const d=Math.floor(Math.log2(i+1));return[(i+1-Math.pow(2,d)+.5)/Math.pow(2,d)*W,d*54+26]};return`<svg viewBox='0 0 ${W} ${D*54+10}' style='width:100%;max-width:${W}px'>${h.map((v,i)=>i?`<line x1='${pos(i)[0]}' y1='${pos(i)[1]}' x2='${pos((i-1)>>1)[0]}' y2='${pos((i-1)>>1)[1]}' stroke='currentColor'/>`:'').join('')}${h.map((v,i)=>`<circle cx='${pos(i)[0]}' cy='${pos(i)[1]}' r='17' fill='${i?'var(--paper)':'var(--hl)'}' stroke='currentColor' stroke-width='2'/><text x='${pos(i)[0]}' y='${pos(i)[1]+5}' text-anchor='middle' font-size='14' fill='currentColor'>${v}</text>`).join('')}</svg><div class='row'>${h.map(v=>bx(v)).join('')}</div><p>Array form: children of index i are 2i+1 and 2i+2. Every parent is smaller than its children; the root is the minimum.</p>`})};
+V['Graph (BFS and DFS)']=e=>{const P=[[60,40],[200,40],[340,40],[60,140],[200,140],[340,140]],E=[[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5]],adj=P.map((_,i)=>E.flatMap(([a,b])=>a==i?[b]:b==i?[a]:[]));let md='BFS',fr,seen,order;const rs=m=>{if(m)md=m;fr=[0];seen=new Set([0]);order=[];return`${md} from node 0, using a ${md=='BFS'?'queue':'stack'}`};rs();
+ui(e,[['BFS',()=>rs('BFS')],['DFS',()=>rs('DFS')],['Step',()=>{let u;if(md=='BFS')u=fr.shift();else{do{u=fr.pop()}while(u!==undefined&&order.includes(u))}if(u===undefined){fr=[];return`Done. Visit order: ${order.join(', ')}`}order.push(u);const nb=adj[u].filter(x=>md=='BFS'?!seen.has(x):!order.includes(x));if(md=='BFS')nb.forEach(x=>{seen.add(x);fr.push(x)});else nb.slice().reverse().forEach(x=>fr.push(x));return`Visit ${u}; add neighbors ${nb.join(', ')||'none'}`}]],
+()=>`<svg viewBox='0 0 400 180' style='width:100%;max-width:400px'>${E.map(([a,b])=>`<line x1='${P[a][0]}' y1='${P[a][1]}' x2='${P[b][0]}' y2='${P[b][1]}' stroke='currentColor'/>`).join('')}${P.map((p,i)=>`<circle cx='${p[0]}' cy='${p[1]}' r='18' fill='${order.includes(i)?'var(--hl)':'var(--paper)'}' stroke='currentColor' stroke-width='${fr.includes(i)?5:2}'/><text x='${p[0]}' y='${p[1]+5}' text-anchor='middle' font-size='14' fill='currentColor'>${i}</text>`).join('')}</svg><p>Adjacency lists: ${adj.map((l,i)=>`${i}: [${l}]`).join('  ')}</p><p>${md=='BFS'?'Queue':'Stack'}: [${fr}] | visited order: ${order.join(' ')}. A thick ring means the node is waiting in the ${md=='BFS'?'queue':'stack'}.</p>`,1)};
+const names=Object.keys(V);
+const GR=[['Lists and arrays',['Dynamic array','Linked list','Doubly linked list']],['Stacks and queues',['Stack','Queue (circular)','Deque','Round-robin queue','Stack applications','Priority queue (min-heap)']],['Trees and graphs',['Binary search tree','Graph (BFS and DFS)']],['Searching',['Binary search','Jump search']],['Hashing',['Hash table','Probing methods']],['Sorting and recurrences',['Sorting','Master Theorem']]];$('#vt').innerHTML=GR.map(([t,l],g)=>`<div class='grp' data-g='${g}'><h4>${t}</h4><div class='tabs'>${l.map(n=>`<button data-n='${n}'>${n}</button>`).join('')}</div></div>`).join('');
+$('#vt').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(T);$$('#vt button').forEach(x=>x.classList.toggle('on',x==b));const vb=$('#vb');vb.dataset.g=b.closest('.grp').dataset.g;V[b.dataset.n](vb);vb.insertAdjacentHTML('afterbegin',`<h3 class='vtitle'>${b.dataset.n}</h3>`)};
+$('#vt button').click();drawS();drawQ();route();
+</script></body></html>
